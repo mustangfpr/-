@@ -1,0 +1,4180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Подготовка к экзамену – тест онлайн</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f6fa;
+      color: #222;
+    }
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    header .meta {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 1180px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      padding: 20px 24px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .question-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .question-counter {
+      font-size: 14px;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+    .question-text {
+      font-size: 16px;
+      margin: 8px 0 16px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+    }
+    .option {
+      margin-bottom: 8px;
+    }
+
+    .option button {
+      width: 100%;
+      text-align: left;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      background: #f9fafb;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      font-size: 15px;
+    }
+
+    .option button:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+    }
+
+    .option-label {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      flex-shrink: 0;
+    }
+
+    .option.correct button {
+      border-color: #16a34a;
+      background: #ecfdf3;
+    }
+    .option.incorrect button {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .feedback {
+      min-height: 20px;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .feedback.correct {
+      color: #15803d;
+    }
+    .feedback.incorrect {
+      color: #b91c1c;
+    }
+
+    .input-question {
+      margin-bottom: 12px;
+    }
+    .input-question input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 15px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
+    .input-question input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.12);
+    }
+    .input-actions {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 500;
+      transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.05s ease;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: #374151;
+      border-color: #d1d5db;
+    }
+    .btn.danger {
+      background: #ef4444;
+      border-color: #b91c1c;
+    }
+    .btn:hover {
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+      transform: translateY(-0.5px);
+    }
+    .btn.secondary:hover {
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+    }
+    .btn.danger:hover {
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25);
+    }
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-left,
+    .nav-right {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn[disabled] {
+      opacity: 0.55;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .progress {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .progress-bar-wrapper {
+      margin-top: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      height: 6px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      transition: width 0.15s ease-out;
+    }
+
+    .answered-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      margin-left: 6px;
+    }
+    .answered-dot.answered {
+      background: #22c55e;
+    }
+    .answered-dot.partial {
+      background: #facc15;
+    }
+
+    /* Панель быстрого доступа */
+    .menu-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      padding: 14px 14px 16px;
+      font-size: 14px;
+      max-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+    .menu-subtitle {
+      margin-bottom: 8px;
+      color: #6b7280;
+      font-size: 12px;
+    }
+    .questions-menu {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      flex: 1;
+    }
+    .questions-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    .questions-menu-item:hover {
+      background: #f3f4f6;
+    }
+    .questions-menu-item.active {
+      background: #e0f2fe;
+    }
+    .questions-menu-number {
+      font-weight: 500;
+      min-width: 26px;
+    }
+    .questions-menu-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+    .questions-menu-status-dot.correct {
+      background: #22c55e;
+    }
+    .questions-menu-status-dot.incorrect {
+      background: #ef4444;
+    }
+    .questions-menu-status-dot.shown {
+      background: #3b82f6;
+    }
+    .questions-menu-label {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .menu-legend {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #6b7280;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .menu-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .menu-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+    .menu-legend-dot.correct {
+      background: #22c55e;
+    }
+    .menu-legend-dot.incorrect {
+      background: #ef4444;
+    }
+    .menu-legend-dot.shown {
+      background: #3b82f6;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .menu-card {
+        max-height: none;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .question-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav {
+        flex-direction: column-reverse;
+      }
+      .nav-left,
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Тест по алгоритмам и структурам данных</h1>
+    <div class="meta">Подготовка к экзамену · онлайн-режим</div>
+  </div>
+  <div class="meta" id="summaryMeta">
+    Вопросы: <span id="totalCount"></span> · Верных: <span id="correctCount">0</span>
+  </div>
+</header>
+
+<main>
+  <div class="layout">
+    <!-- Левая часть: текущий вопрос -->
+    <div class="card">
+      <div class="question-header">
+        <h2 id="questionTitle">Вопрос</h2>
+        <div class="question-counter" id="questionCounter"></div>
+      </div>
+      <div class="question-text" id="questionText"></div>
+
+      <ul class="options" id="optionsList"></ul>
+
+      <div class="input-question" id="inputWrapper" style="display:none;">
+        <label for="answerInput" id="inputLabel">Ваш ответ:</label>
+        <input type="text" id="answerInput" autocomplete="off" />
+        <div class="input-actions">
+          <button class="btn" id="checkInputBtn">Проверить</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="nav">
+        <div class="nav-left">
+          <button class="btn secondary" id="prevBtn">&larr; Предыдущий</button>
+          <button class="btn secondary" id="nextBtn">Следующий &rarr;</button>
+        </div>
+        <div class="nav-right">
+          <button class="btn secondary" id="showAnswerBtn">Показать ответ</button>
+          <button class="btn danger" id="clearCurrentBtn">Сбросить ответ</button>
+          <button class="btn" id="resetBtn">Сбросить всё</button>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span>Прогресс: <span id="progressText"></span></span>
+        <span>Текущий вопрос: <span id="currentIndexText"></span></span>
+      </div>
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <div style="margin-top:8px;font-size:12px;color:#9ca3af;">
+        Статус текущего вопроса:
+        <span class="answered-dot" id="answeredDot"></span>
+        <span id="answeredText">не отвечен</span>
+      </div>
+    </div>
+
+    <!-- Правая часть: меню вопросов -->
+    <aside class="menu-card">
+      <h3>Вопросы</h3>
+      <div class="menu-subtitle">Быстрый переход по номеру</div>
+      <ul class="questions-menu" id="questionsMenu"></ul>
+      <div class="menu-legend">
+        <div class="menu-legend-item">
+          <span class="menu-legend-dot"></span> не отвечен
+        </div>
+        <div class="menu-legend-item">
+          <span class="menu-legend-dot correct"></span> верно
+        </div>
+        <div class="menu-legend-item">
+          <span class="menu-legend-dot incorrect"></span> неверно
+        </div>
+        <div class="menu-legend-item">
+          <span class="menu-legend-dot shown"></span> показан ответ
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+  const questions = [
+    {
+      id: 1,
+      text: 'В результате применения алгоритма RLE был получен сжатый текст 9A-4BCAB7C какой коэффициент сжатия этого текста обеспечил алгоритм RLE?',
+      type: 'single',
+      options: ['0.7', '0.5', '2', '1'],
+      correctIndex: 2
+    },
+    {
+      id: 2,
+      text: 'Факториал числа n обозначается как:',
+      type: 'single',
+      options: [
+        'Степень числа n',
+        'n-ое простое число',
+        'Факториал числа n',
+        'n-ое число Фибоначчи'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 3,
+      text: 'Определите теоретическую вычислительную сложность (функцию роста времени) алгоритма:\nint count = 1;\nwhile(count < n) {\n  count = count * 2;\n  /* Последовательность шагов программы с временной сложностью O(1) */\n}',
+      type: 'single',
+      options: ['Линейная', 'Константная', 'Квадратичная', 'Логарифмическая'],
+      correctIndex: 3
+    },
+    {
+      id: 4,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска по бинарному дереву в худшем случае (несбалансированное бинарное дерево):',
+      type: 'single',
+      options: ['f(n)=Θ(n)', 'f(n)=Θ(n log(n))', 'f(n)=Θ(n²)', 'f(n)=Θ(log(n))'],
+      correctIndex: 0
+    },
+    {
+      id: 5,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма линейного (последовательного) поиска в худшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(log(n))', 'f(n)=Θ(n log(n))', 'f(n)=Θ(n)', 'f(n)=Θ(n²)'],
+      correctIndex: 2
+    },
+    {
+      id: 6,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма быстрой сортировки методом Шелла в наилучшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(n)', 'f(n)=Θ(log(n))', 'f(n)=Θ(n log(n))', 'f(n)=Θ(n²)'],
+      correctIndex: 0
+    },
+    {
+      id: 7,
+      text: 'Какой вычислительной сложностью характеризуется алгоритм "грубой силы" (brute force attack) прямого поиска по образцу?',
+      type: 'single',
+      options: ['O(n log m)', 'O(n*m)', 'O(n+m)', 'O(n²)'],
+      correctIndex: 1
+    },
+    {
+      id: 8,
+      text: 'Какой из приведенных кодов является префиксным (коды отдельных кодовых слов перечислены через запятую)?',
+      type: 'single',
+      options: [
+        '1, 12, 31',
+        '1, 10, 100, 1000',
+        '0, 10, 11, 100, 110',
+        '0, 100, 101, 110, 111'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 9,
+      text: 'Зачем нужен заглавный элемент в двухвязном кольцевом списке?',
+      type: 'single',
+      options: [
+        'Чтобы указать на первый элемент',
+        'Для удаления пустых указателей',
+        'Чтобы иметь указатель на текущий элемент',
+        'Для связи последнего и первого элемента'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 10,
+      text: 'Зачем нужен заголовок в двунаправленном циклическом списке?',
+      type: 'single',
+      options: [
+        'Чтобы указать на первый элемент',
+        'Для удаления пустых указателей',
+        'Чтобы иметь указатель на текущий элемент',
+        'Для связи последнего и первого элемента'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 11,
+      text: 'При каком значении показателя сбалансированности b (разницы высот правого и левого поддеревьев) необходимо выполнить перестройку АВЛ-дерева?',
+      type: 'single',
+      options: ['|b| = 2', '|b| = 1', 'b = 0', '|b| > 2'],
+      correctIndex: 0
+    },
+    {
+      id: 12,
+      text: 'При каком значении баланс-фактора b (т.е. разницы высот правого и левого поддеревьев) необходимо выполнить перестройку АВЛ-дерева?',
+      type: 'single',
+      options: ['|b| = 2', '|b| = 1', 'b = 0', '|b| > 2'],
+      correctIndex: 0
+    },
+    {
+      id: 13,
+      text: 'Какие из представленных связных неориентированных графов являются Эйлеровыми (содержат цикл Эйлера)?',
+      type: 'single',
+      options: ['11 и 3', '3', '2', '1'],
+      correctIndex: 0
+    },
+    {
+      id: 14,
+      text: 'При создании бинарного дерева поиска ключи поступали в следующей последовательности: 25, 15, 18, 10, 11, 7, 8, 17, 16. Из дерева удалили узел с ключем 18. Узел с каким значением был выбран замещающим?',
+      type: 'single',
+      options: ['15', '18', '16', '17'],
+      correctIndex: 3
+    },
+    {
+      id: 15,
+      text: 'Как определить, что функция реализует каскадную (множественную) рекурсию:',
+      type: 'single',
+      options: [
+        'Вызов функции по любой из всех возможных ветвей алгоритма встречается более одного раза',
+        'Функция вызывает параллельно несколько внешних функций',
+        'Функция вызывает несколько внешних функций по любому из всех возможных ветвей алгоритма',
+        'Функция вызывает последовательно несколько внешних функций'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 16,
+      text: 'Дана следующая рекурсивная функция:\nint fib(int n) {\n  if (n < 2) { return 1; }\n  else { return fib(n - 2) + fib(n - 1); }\n}\nКакова глубина рекурсии при вызове fib(5)?',
+      type: 'single',
+      options: ['5', '3'],
+      correctIndex: 0
+    },
+    {
+      id: 17,
+      text: 'Для оценки порядка роста функций, описывающих вычислительную сложность алгоритмов, используются асимптотические обозначения (символики) или нотации. Что обозначает запись f(n)=Θ(g(n)):',
+      type: 'single',
+      options: [
+        'Множество всех функций, порядок роста которых ограничен сверху и снизу функцией g(n) с точностью до постоянных множителей с1 и с2 соответственно',
+        'Множество всех функций, порядок роста которых при достаточно больших n не меньше (больше или равен) некоторой константы с, умноженной на значение функции g(n)',
+        'Множество всех функций, порядок роста которых не ограничен сверху и снизу функцией g(n) с точностью до постоянных множителей с1 и с2 соответственно',
+        'Множество всех функций, порядок роста которых при достаточно больших n не превышает (меньше или равен) некоторую константу с, умноженную на значение функции g(n)'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 18,
+      text: 'Имеется следующее оптимальное кодовое дерево (ОКД). Выберите исходную строку, которая была закодирована в битовый код 111 0 0 10 10 0 110 0 10 0 по алгоритму Хаффмана с использованием приведенного ОКД:',
+      type: 'single',
+      options: ['ABCCCDDDDD', 'BDDCCDADCD', 'DDDDDCCCB', 'ABDCDCDCDD'],
+      correctIndex: 1
+    },
+    {
+      id: 19,
+      text: 'Структура хранения данных, в которой элементы явно хранят связи с соседними элементами структуры:',
+      type: 'single',
+      options: ['Массив', 'Векторная', 'Списочная', 'Реляционная'],
+      correctIndex: 2
+    },
+    {
+      id: 20,
+      text: 'К графу на рисунке 1 применен алгоритм обхода в глубину. Какое из остовных деревьев соответствует обходу в глубину с вершины 3?',
+      type: 'single',
+      options: [
+        'создается на этапе выполнения программы и размер может быть изменен на этапе выполнения',
+        'создается на этапе компиляции кода и размер может быть изменен во время выполнения программы',
+        'создается на этапе компиляции кода и размер не может быть изменен во время выполнения программы',
+        'создается на этапе выполнения программы и размер не может быть изменен на этапе выполнения'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 21,
+      text: 'Свойство динамической структуры данных (переменной):',
+      type: 'single',
+      options: [
+        'создается на этапе выполнения программы и размер может быть изменен на этапе выполнения',
+        'создается на этапе компиляции кода и размер может быть изменен во время выполнения программы',
+        'создается на этапе компиляции кода и размер не может быть изменен во время выполнения программы',
+        'создается на этапе выполнения программы и размер не может быть изменен на этапе выполнения'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 22,
+      text: 'Сколько указателей используется в структуре узла стека? (Введите только число)',
+      type: 'input',
+      correctAnswer: '1'
+    },
+    {
+      id: 23,
+      text: 'Какое из определений соответствует структуре данных граф?',
+      type: 'single',
+      options: [
+        'Иерархическая, динамическая структура данных',
+        'Линейная, динамическая структура данных',
+        'Нелинейная, многосвязанная динамическая структура данных',
+        'Нелинейная, статическая, упорядоченная структура данных'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 24,
+      text: 'Какое из перечисленных АВЛ деревьев требует балансировки?',
+      type: 'single',
+      options: ['3', '1', '4', '2'],
+      correctIndex: 0
+    },
+    {
+      id: 25,
+      text: 'Как называется алгоритм, который выполнит сортировку исходного массива (3,1,5,2,4) после следующей последовательностью проходов:\n(1,3,5,2,4), (1,3,5,2,4), (1,3,2,5,4), (1,3,2,4,5), (1,2,3,4,5), (1,2,3,4,5), (1,3,2,3,4,5), (1,2,3,4,5)?',
+      type: 'single',
+      options: ['Простого выбора', 'Шелла', 'Простой вставки', 'Простого обмена'],
+      correctIndex: 3
+    },
+    {
+      id: 26,
+      text: 'Укажите правильную аналогию между асимптотическим сравнением двух функций f и g для обозначения f(n)=Ω(g(n)) и сравнением двух действительных чисел a и b:',
+      type: 'single',
+      options: ['a = b', 'a ≤ b', 'a > b', 'a ≥ b'],
+      correctIndex: 3
+    },
+    {
+      id: 27,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска ключа в бинарном дереве поиска в наихудшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(n)', 'f(n)=Θ(n log(n))', 'f(n)=Θ(1)', 'f(n)=Θ(log(n))'],
+      correctIndex: 0
+    },
+    {
+      id: 28,
+      text: 'Из числа приведенных сортировок выберите наименее эффективную на больших массивах:',
+      type: 'single',
+      options: ['Пузырьковая', 'Вставками', 'Выбором', 'Пирамидальная'],
+      correctIndex: 0
+    },
+    {
+      id: 29,
+      text: 'Дисциплина обслуживания (порядок выполнения операций) в очереди:',
+      type: 'single',
+      options: ['LIFO', 'LOFI', 'OFIL', 'FIFO'],
+      correctIndex: 3
+    },
+    {
+      id: 30,
+      text: 'Какая вычислительная сложность характерна для алгоритмов со стратегией "разделяй и властвуй" (divide and conquer approach)?',
+      type: 'single',
+      options: ['O(n)', 'O(n logn)', 'O(n²)', 'O(1)'],
+      correctIndex: 1
+    },
+    {
+      id: 31,
+      text: 'Что будет результатом применения алгоритма RLE ("групповое кодирование") к сжатию текста АААААААААААААААААААААВВВВВАААВ ВВВВВВС?',
+      type: 'single',
+      options: ['19A5B3A7B1C', 'ABC(19,5,3,7,1)', '(22)A(12)B(1)C', 'ABABC(19,5,3,7,1)'],
+      correctIndex: 0
+    },
+    {
+      id: 32,
+      text: 'Метод сортировки считается устойчивым, если:',
+      type: 'single',
+      options: [
+        'относительное расположение элементов с равными ключами не изменяется',
+        'начальная отсортированность массива не важна',
+        'время доступа к значению константное',
+        'относительное расположение элементов с равными ключами всегда изменяется'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 33,
+      text: 'Прямой доступ к элементу данных в памяти делает возможным:',
+      type: 'single',
+      options: [
+        'адрес элемента в ОЗУ',
+        'любая списочная структура',
+        'идентификатор элемента в программе',
+        'порядковый номер элемента в структуре'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 34,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма сортировки методом простого обмена (с условием Айверсона) в наилучшем случае?',
+      type: 'single',
+      options: ['f(n) = O(n²)', 'f(n) = O(nlog(n))', 'f(n) = O(n)', 'f(n) = O(log(n))'],
+      correctIndex: 2
+    },
+    {
+      id: 35,
+      text: 'В результате применения алгоритма RLE был получен сжатый текст 9A-4BCAB7C. Какой текст был сжат этим алгоритмом?',
+      type: 'single',
+      options: [
+        'AAAAAAAAABACBACCCCCCC',
+        'AAAAAAAAABACBACCCCCCC',
+        '(9)A-BCAB(7)C',
+        'AAAAAAAAABACBABACBABCACCCCCCC'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 36,
+      text: 'Что помещается в стек рекурсивных вызовов при вызове рекурсивной функции?',
+      type: 'single',
+      options: [
+        'Адрес точки возврата, значения всех переменных функции текущего вызова',
+        'Имена локальных переменных и параметров функции',
+        'Описание всех переменных функции при текущем вызове',
+        'Значения всех переменных функции при текущем вызове для возврата в точку вызова'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 37,
+      text: 'Каков максимальный размер кодового слова, полученного алгоритмом Шеннона-Фано, для текста, частота появления символов в котором определяется таблицей: а-11, и-8, пробел - 6, л-4, п-3, с-3, м-2, ы-2, н-1, ш-1, ч-1, к-1, у-1, т-1, ь-1?',
+      type: 'single',
+      options: ['6', '7', '4', '5'],
+      correctIndex: 0
+    },
+    {
+      id: 38,
+      text: 'Какой формулой определяется максимальное количество узлов в бинарном дереве высотой k (у корня высота 0)?',
+      type: 'single',
+      options: ['2^k + 1', '2^(k-1) + 1', '2^k - 1', '2^(k+1) - 1'],
+      correctIndex: 3
+    },
+    {
+      id: 39,
+      text: 'Какие основные операции следует учитывать при оценке временной (вычислительной) сложности алгоритмов сортировки:',
+      type: 'single',
+      options: [
+        'Все имеющиеся операции в алгоритме',
+        'Операции сравнения и перемещения данных',
+        'Операции сравнения данных',
+        'Операции перемещения данных'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 40,
+      text: 'Что обеспечивает метод пробирования "двойное хеширование" при вставке в хеш-таблицу, разрешающей коллизии по методу открытого адреса?',
+      type: 'single',
+      options: [
+        'Вычисление смещения, зависящее от значения ключа',
+        'Вычисление смещения, не зависящее от значения ключа',
+        'Длину первичного кластера',
+        'Эффективное рееширование'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 41,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска по бинарному дереву поиска (binary search tree, BST) в лучшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(log(n))', 'f(n)=Θ(n)', 'f(n)=Θ(n^2)', 'f(n)=Θ(nlog(n))'],
+      correctIndex: 0
+    },
+    {
+      id: 42,
+      text: 'Имеется двоичное дерево поиска, содержащее целые числа. Обратный обход дерева даёт следующий результат: 10, 30, 20, 50, 70, 60, 40. Какой узел является корнем дерева?',
+      type: 'single',
+      options: ['30', '10', '20', '40'],
+      correctIndex: 3
+    },
+    {
+      id: 43,
+      text: 'Какие отношения между элементами поддерживает структура данных бинарное дерево?',
+      type: 'single',
+      options: ['Сложные', 'Иерархические', 'Двоичные', 'Бинарные'],
+      correctIndex: 1
+    },
+    {
+      id: 44,
+      text: 'Какая операция считается недопустимой для линейного односвязного списка:',
+      type: 'single',
+      options: [
+        'Вставка нового элемента после заданного элемента',
+        'Удаление последнего элемента',
+        'Вставка нового элемента перед заданным элементом',
+        'Замена содержимого информационной части заданного элемента'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 45,
+      text: 'Имеется идеально сбалансированное двоичное дерево (не являющееся деревом поиска), содержащее целые числа. Просмотр дерева слева-направо (in-order обход) даёт следующий результат: 2, 4, 6, 8, 10, 12, 14. Какой узел является корнем дерева?',
+      type: 'single',
+      options: ['6', '2', '10', '8'],
+      correctIndex: 3
+    },
+    {
+      id: 46,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма сортировки методом простого выбора в наилучшем случае:',
+      type: 'single',
+      options: ['f(n)=O(log(n))', 'f(n)=O(n^2)', 'f(n)=O(n)', 'f(n)=O(nlog(n))'],
+      correctIndex: 1
+    },
+    {
+      id: 47,
+      text: 'Имеется идеально сбалансированное двоичное дерево, содержащее 31 узел. Какова высота этого дерева?',
+      type: 'single',
+      options: ['4 уровня', '6 уровней', '5 уровней', '7 уровней'],
+      correctIndex: 2
+    },
+    {
+      id: 48,
+      text: 'Что будет результатом применения алгоритма RLE - "Групповое кодирование" к сжатию текста АААААААААААААААААААААСАССССС?',
+      type: 'single',
+      options: ['А19АВСАВС6С', '19А-6ВСАВСА6С', 'А(19)ВСА(2)С(6)', '19А-2ВСА6С'],
+      correctIndex: 1
+    },
+    {
+      id: 49,
+      text: 'Укажите правильную аналогию между асимптотическим сравнением двух функций f и g для обозначения f(n)=O(g(n)) и сравнением двух действительных чисел а и b:',
+      type: 'single',
+      options: ['a = b', 'a ≤ b', 'a ≥ b', 'a < b'],
+      correctIndex: 1
+    },
+    {
+      id: 50,
+      text: 'Как называется алгоритм для нахождения кратчайших путей от одной из вершин графа до всех остальных',
+      type: 'single',
+      options: ['Алгоритм Крускала', 'Алгоритм Флойда-Уоршала', 'Алгоритм Дейкстры', 'Агоритм Йены'],
+      correctIndex: 2
+    },
+    {
+      id: 51,
+      text: 'Как называется алгоритм для нахождения кратчайшего пути между двумя вершинами графа',
+      type: 'single',
+      options: ['Алгоритм Дейкстры', 'Алгоритм Крускала', 'Алгоритм Флойда', 'Алгоритм Прима'],
+      correctIndex: 0
+    },
+    {
+      id: 52,
+      text: 'Система байтового кодирования символов ASCII кодирует символы входной последовательности кодами:',
+      type: 'single',
+      options: ['хеш-кодами', 'переменной длины до одного байта', 'фиксированной длины в один байт', 'переменной длины свыше одного байта'],
+      correctIndex: 2
+    },
+    {
+      id: 53,
+      text: 'Структура хранения, в которой элементы данных физически размещаются в последовательных ячейках памяти строго один за другим:',
+      type: 'single',
+      options: ['сетевая', 'списочная', 'иерархическая', 'векторная'],
+      correctIndex: 3
+    },
+    {
+      id: 54,
+      text: 'Структура хранения данных, в которой элементы (ячейки) физически размещаются в последовательных ячейках памяти один за другим',
+      type: 'single',
+      options: ['списочная', 'векторная', 'сетевая', 'иерархическая'],
+      correctIndex: 1
+    },
+    {
+      id: 55,
+      text: 'Время выполнения рекурсивной функции f(n) в наихудшем случае определяется рекуррентным соотношением T(n) = θ(1) при n=1, 2T(n/2)+θ(n) при n>1. Какова асимптотическая сложность?',
+      type: 'single',
+      options: ['O(log₂n)', 'O(n)', 'O(2n)', 'O(n log₂n)'],
+      correctIndex: 3
+    },
+    {
+      id: 56,
+      text: 'Основное требование, предъявляемое к массиву для возможности выполнения двоичного поиска:',
+      type: 'single',
+      options: ['Статический массив', 'Массив небольшого размера', 'Массив целочисленных значений', 'Упорядоченность массива'],
+      correctIndex: 3
+    },
+    {
+      id: 57,
+      text: 'Для структуры данных очередь справедливо:',
+      type: 'single',
+      options: [
+        'Доступ возможен к произвольному элементу',
+        'Удаление элемента возможно с одной из сторон списка',
+        'Удаление элемента возможно из начала и из конца списка',
+        'Вставка нового элемента возможна в начало и в конец списка'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 58,
+      text: 'Укажите свойство, характеризующее структуру данных Очередь:',
+      type: 'single',
+      options: [
+        'Доступ возможен к произвольному элементу',
+        'Удаление элемента возможно с одной из сторон списка',
+        'Удаление элемента возможно из начала и из конца списка',
+        'Вставка нового элемента возможна в начало и в конец списка'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 59,
+      text: 'Чему равна сумма степеней вершин графа?',
+      type: 'single',
+      options: ['Сумме веса ребер', 'Удвоенному весу ребер', 'Удвоенному числу его ребер', 'Числу его ребер'],
+      correctIndex: 2
+    },
+    {
+      id: 60,
+      text: 'Массив длиной n сортируется пузырьковым алгоритмом по неубыванию. За сколько проходов по массиву наименьшее значение массива окажется "вверху"?',
+      type: 'single',
+      options: ['n', 'n-1', 'n^2', 'Один'],
+      correctIndex: 3
+    },
+    {
+      id: 61,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска в тексте по образцу Бойера-Мура в лучшем случае?',
+      type: 'single',
+      options: ['f(n, m)=Θ(log(n*m))', 'f(n)=Θ(n)', 'f(n, m)=Θ(log(n+m))', 'f(n, m)=Θ(log(n/m))'],
+      correctIndex: 3
+    },
+    {
+      id: 62,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска в тексте по образцу методом Бойера-Мура в лучшем случае:',
+      type: 'single',
+      options: ['Θ(log(n/m))', 'Ω(n/m)', 'Θ(log(n*m))', 'Θ(n)'],
+      correctIndex: 0
+    },
+    {
+      id: 63,
+      text: 'Имеется указатель q на узел в середине линейного односвязного списка со структурой узла struct Tnode { Tdata data; Tnode* next; }. Требуется вставить новый узел (узел содержит данные), ссылку на который хранит указатель qq, в позицию, в которой находится узел q. Какую последовательность операторов необходимо выполнить, чтобы корректно выполнилась данная операция вставки?',
+      type: 'single',
+      options: [
+        'qq->next=q->next; q->next=q; swap(qq->data, q->next);',
+        'qq->next=q->next; q->next=q; swap(qq->data,q->next);',
+        'qq->next=q->next; q->next=q; swap(qq->data, q->next);',
+        'qq->next=q->next; q->next=q; swap(qq->data, q->next);'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 64,
+      text: 'Есть ли ошибка в коде функции f, которая осуществляет получение ссылки на последний узел линейного односвязного списка со структурой узла? struct Tnode{ Tdata data; Tnode* next; }; Tnode *f(Tnode *L) { Tnode *q=L; while (q) { q=q->next; } return q; }',
+      type: 'single',
+      options: [
+        'Ошибка в записи оператора q=q->next',
+        'Ошибка в записи оператора Tnode *q=L - должно быть Tnode q=L',
+        'Ошибки нет',
+        'Ошибка в условии while(q) - должно быть while (q->next)'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 65,
+      text: 'В чем смысл анализа алгоритма',
+      type: 'single',
+      options: [
+        'Определить требования к интерфейсу',
+        'Предсказать требуемые для его выполнения вычислительные ресурсы',
+        'Предсказать форматы структур данных и внешние связи между ними',
+        'Обеспечить безопасность данных'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 66,
+      text: 'В чем заключается анализ алгоритма',
+      type: 'single',
+      options: [
+        'Определение требований к интерфейсу',
+        'Предсказание требуемых вычислительных ресурсов',
+        'Обеспечение безопасности данных',
+        'Предсказание форматов структур данных'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 67,
+      text: 'Что означает утверждение, что алгоритм X асимптотически более эффективен, чем алгоритм Y?',
+      type: 'single',
+      options: [
+        'X будет лучшим выбором для любых входных данных, начиная с некоторых граничного значения',
+        'X будет лучшим выбором для любых входных данных, кроме очень больших',
+        'X будет лучшим выбором для любых входных данных',
+        'X будет лучшим выбором для любых входных данных до некоторого граничного значения'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 68,
+      text: 'В какой последовательности располагаются вершины дерева при прямом обходе (preorder)?',
+      type: 'single',
+      options: [
+        '1, 2, 4, 8, 9, 5, 10, 11, 3, 6, 12, 13, 7, 14, 15',
+        '8, 4, 9, 2, 10, 5, 11, 1, 12, 6, 13, 3, 14, 7, 15',
+        '8, 9, 4, 10, 11, 5, 2, 12, 13, 6, 14, 15, 7, 3, 1',
+        '1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 69,
+      text: 'Какой алгоритм сортировки из перечисленных ниже будет самым эффективным на уже отсортированном массиве?',
+      type: 'single',
+      options: ['Пирамидальная', 'Слиянием', 'Вставками', 'Быстрая сортировка'],
+      correctIndex: 2
+    },
+    {
+      id: 70,
+      text: 'Величина сдвига при поиске образца в тексте определяется наибольшим значением из трех, вычисленных, соответственно, по трем правилам (эвристикам) в алгоритме',
+      type: 'single',
+      options: ['Кнута-Морриса-Пратта', 'Бойера-Мура с турбосдвигом', 'Бойера-Мура', 'Бойера-Мура-Хорспула'],
+      correctIndex: 1
+    },
+    {
+      id: 71,
+      text: 'Идея алгоритма интерполяционного поиска основана на:',
+      type: 'single',
+      options: [
+        'Выборе новой области поиска по расстоянию между ключом и текущим значением элемента',
+        'Сравнении каждого элемента с искомым',
+        'Использовании хеш-таблицы',
+        'Учете знака разности между ключом и текущим значением элемента'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 72,
+      text: 'Укажите свойство, характеризующее структуру данных Дек:',
+      type: 'single',
+      options: [
+        'Обладает двумя первыми элементами',
+        'Удаление элемента возможно из заданной позиции',
+        'Вставка нового элемента возможна в заданную позицию',
+        'Линейный список с заданным количеством узлов'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 73,
+      text: 'Каков главный недостаток хеш-таблицы:',
+      type: 'single',
+      options: [
+        'Фиксированный размер, при неизвестном окончательном числе элементов',
+        'Отказ на повторное хеширование',
+        'Фиксированное число элементов, располагающихся в таблице',
+        'Трудоемкая функция хеширования'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 74,
+      text: 'Бинарное дерево - это:',
+      type: 'single',
+      options: [
+        'Дерево, у которого каждый узел может содержать до двух дочерних узлов',
+        'Дерево, элементы которого являются двоичными числами',
+        'Дерево, у которого каждый узел должен содержать два дочерних узла',
+        'Дерево, у которого каждый узел содержит до двух различных значений'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 75,
+      text: 'Алгоритм Флойда-Уоршала - это:',
+      type: 'single',
+      options: [
+        'Алгоритм для нахождения кратчайших путей от одной из вершин графа до всех остальных',
+        'Алгоритм поиска заданного пользователем количества путей между двумя вершинами во взвешенном графе',
+        'Алгоритм для нахождения кратчайших путей между всеми вершинами взвешенного ориентированного графа',
+        'Алгоритм поиска минимального остовного дерева во взвешенном неориентированном связном графе'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 76,
+      text: 'Какие поля должны содержать записи хеш-таблицы при использовании метода цепочек (цепного хеширования)?',
+      type: 'single',
+      options: [
+        'Указатель на начало списка элементов с одним и тем же значением хеш-функции',
+        'Адрес следующего элемента списка',
+        'Ключ элемента',
+        'Значение хеш-функции'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 77,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма быстрой сортировки методом Хоара (quicksort) в наихудшем случае?',
+      type: 'single',
+      options: ['O(nlogn)', 'O(logn)', 'O(n²)', 'O(n³)'],
+      correctIndex: 2
+    },
+    {
+      id: 78,
+      text: 'Как называется алгоритм, который выполнит сортировку исходного массива (3,1,5,2,4) следующей последовательностью проходов (3,1,4,2,5), (3,1,2,4,5), (2,1,3,4,5), (1,2,3,4,5)?',
+      type: 'single',
+      options: ['Шелла', 'Простого обмена', 'Простой вставки', 'Простого выбора'],
+      correctIndex: 3
+    },
+    {
+      id: 79,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска в глубину на списке смежных вершин, если V — количество вершин в графе, а Е — количество ребер?',
+      type: 'single',
+      options: ['O(log(E))', 'O(V²)', 'O(V)', 'O(E)'],
+      correctIndex: 1
+    },
+    {
+      id: 80,
+      text: 'Какие отношения между элементами неявно поддерживает структура данных массив?',
+      type: 'single',
+      options: ['Нелинейные', 'Наследование', 'Линейные', 'Иерархические'],
+      correctIndex: 2
+    },
+    {
+      id: 81,
+      text: 'Для структуры данных дек справедливо:',
+      type: 'single',
+      options: [
+        'Удаление элемента возможно из произвольной позиции',
+        'Вставка нового элемента возможна в начало или в конец списка',
+        'Вставка нового элемента возможна только в начало списка',
+        'Линейный список с произвольным количеством вершин'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 82,
+      text: 'Какая структура данных относится к категории линейных списков?',
+      type: 'single',
+      options: ['Дек', 'Бинарное дерево', 'Множество', 'Массив'],
+      correctIndex: 0
+    },
+    {
+      id: 83,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма сортировки методом простой вставки в наилучшем случае:',
+      type: 'single',
+      options: ['O(n)', 'O(n²)', 'O(logn)', 'O(nlogn)'],
+      correctIndex: 0
+    },
+    {
+      id: 84,
+      text: 'Что будет результатом применения алгоритма RLE - "Групповое кодирование" к сжатию текста АААААААААААААААААААААСАСССССС?',
+      type: 'single',
+      options: ['A(18)BCA(2)C(6)', '18A-2BCA6C', 'A18ABCABC6C', '18A-6BCABC6C'],
+      correctIndex: 3
+    },
+    {
+      id: 85,
+      text: 'Дан рекурсивный алгоритм: int F(int n) { if (n > 2) return F(n-1)+F(n-2)+F(n-3) else return n; } Найдите значение F(5). (В поле ответа - только число)',
+      type: 'input',
+      correctAnswer: '11'
+    },
+    {
+      id: 86,
+      text: 'Выберите код, являющийся результатом сжатия по методу скользящего окна текста "abacabacabadaca". Примечание: Кавычки ограничивают текст и не кодируются.',
+      type: 'single',
+      options: [
+        '(0,0,a)(0,0,b)(2,1,c)(4,7,d)(2,1,c)(2,1,myco)',
+        '(0,0,a)(0,0,b)(2,1,c)(3,7,d)(2,1,c)(2,1,myco)',
+        '(0,0,a)(0,0,b)(2,1,c)(4,4,d)(2,1,c)(2,1,myco)',
+        '(0,0,a)(0,0,b)(2,1,c)(4,7,d)(2,1,c)(4,1,myco)'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 87,
+      text: 'Имеется бинарное дерево поиска, содержащее целые числа от 1 до 7. Каким будет результат вывода при обратном обходе дерева (postorder)?',
+      type: 'single',
+      options: ['7,6,5,4,3,2,1', '4.1.2.3.5.6.7', '4,1,5,2,6,3,7', '1,2,3,4,5,6,7'],
+      correctIndex: 0
+    },
+    {
+      id: 88,
+      text: 'Имеется бинарное дерево поиска, содержащее целые числа от 1 до 7. Каким будет результат вывода при обходе дерева снизу вверх (обратный/postorder обход)?',
+      type: 'single',
+      options: ['7,6,5,4,3,2,1', '4,1,5,2,6,3,7', '1,2,3,4,5,6,7', '4,1,2,3,5,6,7'],
+      correctIndex: 0
+    },
+    {
+      id: 89,
+      text: 'В теории вычислимости важную роль играет функция Аккермана A(m,n), определенная следующим образом: A(m,n) = { n+1 при m=0; A(m-1,1) при m>0, n=0; A(m-1, A(m,n-1)) при m>0, n>0 }. Вычислите значение A(2,2). (Введите только число)',
+      type: 'input',
+      correctAnswer: '7'
+    },
+    {
+      id: 90,
+      text: 'Какая функция реализует линейную рекурсию:',
+      type: 'single',
+      options: [
+        'Содержит несколько вызовов самой себя',
+        'Содержит один вызов самой себя',
+        'Содержит линейную функцию',
+        'Количество вызовов самой себя определяется линейной функцией'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 91,
+      text: 'Как называется алгоритм поиска минимального остовного дерева во взвешенном неориентированном связном графе?',
+      type: 'single',
+      options: ['Алгоритм Дейкстры', 'Алгоритм Крускала', 'Алгоритм Беллмана-Форда', 'Алгоритм Флойда-Уоршала'],
+      correctIndex: 1
+    },
+    {
+      id: 92,
+      text: 'Для выполнения какой операции в линейном двусвязном списке необходимо выполнить два "подготовительных" оператора: q->prev->next = q->next; q->next->prev=q->prev; (q - указатель на некрайний узел списка)?',
+      type: 'single',
+      options: [
+        'Удаление узла по указателю q',
+        'Вставка нового узла по указателю q',
+        'Вставка нового узла после элемента, ссылку на который хранит указатель q',
+        'Обмен значениями двух узлов по указателю q'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 93,
+      text: 'Какое из условий проверяется при определении сбалансированности красно-черного дерева?',
+      type: 'single',
+      options: [
+        'Высота левого и правого поддерева равны',
+        'Любой путь от корня дерева к листу содержит одно и то же количество черных узлов',
+        'Количество красных или черных узлов в левом и правом поддеревьях равны',
+        'Любой путь от корня дерева к листу содержит одно и то же число кратных узлов'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 94,
+      text: 'Что делает следующая функция? int trinity (int a, int b, int c) { if ((a >= b) && (c<b)) return b; else if (a>=b) return trinity (a,c,b); else return trinity (b,a,c) }',
+      type: 'single',
+      options: ['Вычисляет максимальное значение', 'Вычисляет среднее значение', 'Ничего из перечисленного', 'Вычисляет минимальное значение'],
+      correctIndex: 2
+    },
+    {
+      id: 95,
+      text: 'Какие из приведенных строк кода необходимо записать после else в рекурсивной функции вычисления n-ного числа Фибоначчи?',
+      type: 'single',
+      options: [
+        'return fib(n - 1) + fib(n - 2)',
+        'return (n-1) + (n-2)',
+        'fib (n - 1) + fib (n - 2)',
+        'return fib ((n-1) + (n-2))'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 96,
+      text: 'Имеется бинарное дерево поиска, содержащее целые числа. Просмотр дерева дает следующий результат: 2, 4, 6, 8, 10, 12, 14. Какой способ обхода дерева при этом используется?',
+      type: 'single',
+      options: ['В ширину', 'Обратный', 'Прямой', 'Симметричный'],
+      correctIndex: 3
+    },
+    {
+      id: 97,
+      text: 'Как называется алгоритм, который выполнит сортировку исходного массива (3,1,5,2,4) следующей последовательностью проходов (1,3,5,2,4), (1,3,5,2,4), (1,2,3,5,4), (1,2,3,4,5)?',
+      type: 'single',
+      options: ['Простого выбора', 'Простого обмена', 'Простой вставки', 'Пирамидальная'],
+      correctIndex: 2
+    },
+    {
+      id: 98,
+      text: 'В АВЛ-дерево, содержащее ключи 8,10,11,14, был вставлен ключ 12. Потребовалась ли перестройка дерева и если да, то каким способом?',
+      type: 'single',
+      options: ['нет', 'да, двойной LR', 'да, одинарный правый', 'да, двойной RL'],
+      correctIndex: 1
+    },
+    {
+      id: 99,
+      text: 'Росту первичного кластера в хеш-таблице с открытым адресом способствует:',
+      type: 'single',
+      options: [
+        'Смещение и размер таблицы имеют общие множители',
+        'Ключи равномерно распределены по таблице',
+        'Размер таблицы определен как простое число и смещение простое число',
+        'Для большого количества ключей хеш-функция сформировала один и тот же индекс'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 100,
+      text: 'Отличительная особенность алгоритма Бойера-Мура:',
+      type: 'single',
+      options: [
+        'Сравнение символов производится начиная с конца текста',
+        'После каждого неудачного сравнения производится сдвиг образца вправо на одну позицию',
+        'Производится посимвольное сравнение образца с текстом при равенстве хешей',
+        'Сравнение символов производится начиная с конца образца'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 101,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма турнирной сортировки в наихудшем случае?',
+      type: 'single',
+      options: ['Θ(n logn)', 'Θ(logn)', 'Θ(n)', 'Θ(n²)'],
+      correctIndex: 0
+    },
+    {
+      id: 102,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма турнирной сортировки в среднем и наихудшем случаях?',
+      type: 'single',
+      options: ['Θ(n logn)', 'Θ(logn)', 'Θ(n)', 'Θ(n²)'],
+      correctIndex: 0
+    },
+    {
+      id: 103,
+      text: 'Отличительная особенность алгоритма Бойера-Мура-Хорспула:',
+      type: 'single',
+      options: [
+        'После каждого неудачного сравнения производится сдвиг образца вправо в соответствии с эвристикой стоп-символов ("плохих" символов)',
+        'После каждого неудачного сравнения производится сдвиг образца вправо на количество позиций, равное количеству предшествующих удачных сравнений',
+        'После каждого неудачного сравнения производится сдвиг образца вправо в соответствии с таблицей префиксов (префикс-функцией)'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 104,
+      text: 'Известно, что при построении хеш-таблиц возможно появление коллизий. Коллизия это такая ситуация, когда:',
+      type: 'single',
+      options: [
+        'для разных ключей хеш-функция может принимать одно и то же значение h(ki) = h(kj)',
+        'способ нахождения промежуточных значений определяется величиной по имеющемуся дискретному набору значений',
+        'определение области поиска производится с помощью учета знака разности между ключом и текущим значением элемента',
+        'для одинаковых ключей хеш-функция может принимать разные значения h(ki) != h(kj)'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 105,
+      text: 'Какой код будет получен из входной строки символов 1111223444 при использовании алгоритма группового кодирования RLE (Run Length Encoding)?',
+      type: 'single',
+      options: ['1 4 2 2 3 1 4 3', '(4)1 (2)2 (1)3 (3)4', '4 1 2 2 1 3 3 4', '0 0 0 0 01 01 10 11 11 11'],
+      correctIndex: 0
+    },
+    {
+      id: 106,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма быстрой сортировки методом Хоара (quicksort) в среднем и наилучшем случаях?',
+      type: 'single',
+      options: ['Θ(nlogn)', 'Θ(logn)', 'Θ(n²)', 'Θ(n)'],
+      correctIndex: 0
+    },
+    {
+      id: 107,
+      text: 'Показатели эффективности алгоритмов (или программ) включают:',
+      type: 'single',
+      options: [
+        'Количество выполняемых операций и объем требуемой памяти',
+        'Количество уровней подзадач при декомпозиции основной задачи',
+        'Корректность и достоверность программы',
+        'Размер программы (количество операторов)'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 108,
+      text: 'Укажите асимптотическую сложность операции удаления элемента, на который имеется указатель (например, ptr), из однонаправленного списка размером n.',
+      type: 'single',
+      options: ['O(1)', 'O(n²)', 'O(n)', 'O(logn)'],
+      correctIndex: 0
+    },
+    {
+      id: 109,
+      text: 'Какая проблема может возникнуть в хеш-таблице с открытым адресом, после удаления ключа из первичного кластера ключей, хешированных с одним индексом?',
+      type: 'single',
+      options: [
+        'Невозможность найти ключ в первичном кластере',
+        'Ключи поменяют индексы, с которыми были хешированы при вставке в таблицу',
+        'Невозможно вставить ключ в первичный кластер',
+        'Неоднозначность результата поиска ключа'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 110,
+      text: 'Высота (глубина) бинарного дерева поиска из N узлов в наилучшем случае определяется по формуле:',
+      type: 'single',
+      options: ['h = log₂(N+1)', 'h = log₂N', 'h = log₂(N+1)-1', 'h = N'],
+      correctIndex: 0
+    },
+    {
+      id: 111,
+      text: 'Определите теоретическую вычислительную сложность (функцию роста времени) алгоритма: for (int i = n/2; i < n; i++) for (int j = 1; j < n; j = j*2) cout << "hello"',
+      type: 'single',
+      options: ['Линейно-логарифмическая', 'Логарифмическая', 'Квадратичная', 'Линейная'],
+      correctIndex: 0
+    },
+    {
+      id: 112,
+      text: 'Определите теоретическую вычислительную сложность (функцию роста времени) алгоритма: int count = 1; while (count < n) { count = count * 2; /* Последовательность шагов программы с временной сложностью O(1) */ }',
+      type: 'single',
+      options: ['Логарифмическая', 'Линейная', 'Квадратичная', 'Линейно-логарифмическая'],
+      correctIndex: 0
+    },
+    {
+      id: 113,
+      text: 'Линейными называются структуры данных, в которых:',
+      type: 'single',
+      options: [
+        'связи между элементами зависят от выполнения какого-либо условия',
+        'связи между элементами не зависят от выполнения какого-либо условия',
+        'связи между элементами не зависят от линейной упорядоченности элементов',
+        'связи между элементами зависят от упорядоченности значений элементов'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 114,
+      text: 'В каком типе деревьев лист не должен содержать значение?',
+      type: 'single',
+      options: ['B-дерево', 'Бинарное дерево поиска', 'ABJ-дерево', 'Красно-черное дерево'],
+      correctIndex: 3
+    },
+    {
+      id: 115,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма Флойда-Уоршала в графе, построенном на матрице смежности, если V — количество вершин в графе, а E - количество ребер?',
+      type: 'single',
+      options: ['f(n)=O(E)', 'f(n)=O(V³)', 'f(n)=O(V)', 'f(n)=O(log(E))'],
+      correctIndex: 1
+    },
+    {
+      id: 116,
+      text: 'Структура данных, работа с элементами которой организована по принципу FIFO (первый пришел — первый ушел), - это:',
+      type: 'single',
+      options: ['дек', 'стек', 'массив', 'очередь'],
+      correctIndex: 3
+    },
+    {
+      id: 117,
+      text: 'Для оценки порядка роста функций, описывающих вычислительную сложность алгоритмов, используются асимптотические обозначения (символики) или нотации. Что обозначает запись f(n)=O(g(n)):',
+      type: 'single',
+      options: [
+        'Множество всех функций, порядок роста которых при достаточно больших n не меньше (больше или равен) некоторой константы c, умноженной на значение функции g(n)',
+        'Множество всех функций, порядок роста которых не ограничен сверху и снизу функцией g(n) с точностью до постоянных множителей c1 и c2 соответственно',
+        'Множество всех функций, порядок роста которых при достаточно больших n не больше (меньше или равен) некоторой константы c, умноженной на значение функции g(n)',
+        'Множество всех функций, порядок роста которых ограничен сверху и снизу функцией g(n) с точностью до постоянных множителей c1 и c2 соответственно'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 118,
+      text: 'При создании бинарного дерева поиска ключи поступали в следующей последовательности: 25, 12, 13, 10, 44, 11, 7, 8, 42. Какова высота этого дерева?',
+      type: 'single',
+      options: ['5', '3', '4', '2'],
+      correctIndex: 2
+    },
+    {
+      id: 119,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска хешированием в лучшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(1)', 'f(n)=Θ(log(n))', 'f(n)=Θ(nlog(n))', 'f(n)=Θ(n²)'],
+      correctIndex: 0
+    },
+    {
+      id: 120,
+      text: 'Что необходимо делать с большим объемом информации, связанной с каждым ключом:',
+      type: 'single',
+      options: ['Не хранить ее в хеш-таблице', 'Хранить ее в хеш-таблице', 'Чаще рехешировать', 'Увеличить хэш-таблицу'],
+      correctIndex: 0
+    },
+    {
+      id: 121,
+      text: 'Когда достигается максимальная эффективность алгоритма Бойера-Мура?',
+      type: 'single',
+      options: [
+        'Если образец короткий, а мощность алфавита достаточно велика',
+        'Если образец длинный, а мощность алфавита достаточно велика',
+        'Если образец длинный, а мощность алфавита достаточно низка',
+        'Если образец короткий, а мощность алфавита достаточно низка'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 122,
+      text: 'Какие из перечисленных АВЛ-деревьев не требуют проведения перестройки?',
+      type: 'single',
+      options: ['1,3,4', '1,2,3', '1,2,4', '2,3,4'],
+      correctIndex: 2
+    },
+    {
+      id: 123,
+      text: 'Исходный текст "abcdabcdcaaacc" был сжат, в результате был получен код abcd(4,4)(8,1)(1,1)(1,1)(5,1). Какой принцип сжатия текстовой информации при этом использовался?',
+      type: 'single',
+      options: [
+        'уменьшение объема текста за счет формирования словаря кодов цепочек и замены цепочек на код',
+        'уменьшение объема текста за счет замены повторно встретившейся цепочки символов ссылкой на ранее встреченную цепочку',
+        'частотное кодирование',
+        'уменьшение объема текста за счет замены каждой повторно встреченной цепочки символов комбинацией: (количество знаков в цепочке, цепочка символов)'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 124,
+      text: 'Чем может быть вызвано переполнение стека при выполнении рекурсивной функции с небольшой глубиной рекурсии:',
+      type: 'single',
+      options: [
+        'Неправильно оформленным выводом результата',
+        'Неправильно сформулированным условием завершения рекурсии',
+        'Неправильно оформленным блоком входа в рекурсию',
+        'Не правильным выполнением вызова функции'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 125,
+      text: 'Как называется определённая последовательность вычислительных шагов, преобразующих входные величины в выходные?',
+      type: 'single',
+      options: ['Множество данных', 'Множество допустимых операций над данными', 'Алгоритм', 'Структура данных'],
+      correctIndex: 2
+    },
+    {
+      id: 126,
+      text: 'Понятие "глубина рекурсии" для рекурсивной функции определяет:',
+      type: 'single',
+      options: [
+        'Количество внешних вызовов функции в программе',
+        'Наибольшее количество рекурсивных обращений функции',
+        'Количество операторов в рекурсивной функции',
+        'Наибольшее одновременное количество рекурсивных обращений функции'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 127,
+      text: 'Какой код будет получен из входной строки символов ABCCCDDDDD при использовании алгоритма Хаффмана?',
+      type: 'single',
+      options: [
+        '110 111 10 10 10 0 0 0 0 0 0',
+        '1 2 3 3 3 4 4 4 4 4',
+        '00 01 10 10 10 11 11 11 11 11',
+        'A1 B1 C3 D5'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 128,
+      text: 'Выберите все характеристики хеш-функции в алгоритме поиска Рабина-Карпа:',
+      type: 'single',
+      options: [
+        'Полиноминальный хеш, модульная арифметика, кольцевой ("скользящий", "летящий")',
+        'Отсутствие коллизий',
+        'Полиноминальный хеш, модульная арифметика, кольцевой ("скользящий", "летящий")'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 129,
+      text: 'Какой из видов линейных списков лучше использовать при реализации задачи по проверке баланса круглых скобок (соответствие открывающей и закрывающей скобок: (()()) - баланс)?',
+      type: 'single',
+      options: ['Линейный двусвязный список', 'очередь', 'стек', 'линейный односвязный список'],
+      correctIndex: 2
+    },
+    {
+      id: 130,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма сортировки шейкерным методом (с условием Айверсона) в наихудшем случае:',
+      type: 'single',
+      options: ['O(n³)', 'O(n²)', 'O(logn)', 'O(nlogn)'],
+      correctIndex: 1
+    },
+    {
+      id: 131,
+      text: 'Префиксный код в теории кодирования - это:',
+      type: 'single',
+      options: [
+        'Кодовое слово переменной длины, с которого не может начинаться другое кодовое слово того же кода',
+        'Кодовое слово фиксированной длины, с которого не может начинаться другое кодовое слово',
+        'Кодовое слово фиксированной длины, с которого может начинаться другое кодовое слово',
+        'Кодовое слово переменной длины, с которого может начинаться другое кодовое слово'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 132,
+      text: 'Какой алгоритм из перечисленных не основан на жадном подходе?',
+      type: 'single',
+      options: [
+        'Алгоритм кодирования Хаффмана',
+        'Алгоритм нахождения кратчайшего пути Дейкстры',
+        'Алгоритм построения минимального остовного дерева Крускала',
+        'Алгоритм нахождения кратчайшего пути Беллмана-Форда'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 133,
+      text: 'Когда один алгоритм считается эффективнее другого:',
+      type: 'single',
+      options: [
+        'Если его вычислительная сложность в наихудшем случае имеет более высокий порядок роста',
+        'Если его вычислительная сложность в наилучшем случае имеет более низкий порядок роста',
+        'Если его вычислительная сложность в наилучшем случае имеет более высокий порядок роста',
+        'Если его вычислительная сложность в наихудшем случае имеет более низкий порядок роста'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 134,
+      text: 'Для каких узлов необходимо проверить коэффициент балансировки (баланс-фактор) после добавления узла в АВЛ-дерево?',
+      type: 'single',
+      options: [
+        'Только для нового добавленного узла',
+        'для родителя нового узла',
+        'для всех предков нового узла вплоть до корня дерева',
+        'для всех узлов дерева'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 135,
+      text: 'Для каких узлов необходимо проверить коэффициент балансировки (баланс-фактор) после добавления узла в АВЛ-дерево?',
+      type: 'single',
+      options: [
+        'Только для нового добавленного узла',
+        'для родителя нового узла',
+        'для всех предков нового узла вплоть до корня дерева',
+        'для всех узлов дерева'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 136,
+      text: 'Имеется узел АВЛ-дерева для которого |hl-hr|=0, где hl, hr высота левого и правого поддерева соответственно. В левое поддерево вставляется новый ключ, после этого:',
+      type: 'single',
+      options: [
+        'требуется перестройка дерева',
+        'требуется перестройка малым правым поворотом',
+        'требуется перестройка малым левым поворотом',
+        'не требуется перестройка дерева'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 137,
+      text: 'Сложность рекурсивного алгоритма вычисления N-ого числа Фибоначчи можно снизить с O(2^n) до O(n), т.е. оптимизировать процесс вычисления, если сохранять промежуточные значения решения подзадач. Какой метод построения алгоритма здесь задействован?',
+      type: 'single',
+      options: ['"Жадный" алгоритм', 'Динамическое программирование', 'Разделяй и властвуй', 'Метод рекурсии'],
+      correctIndex: 1
+    },
+    {
+      id: 138,
+      text: 'Что измеряется для оценки временной (вычислительной) сложности алгоритма:',
+      type: 'single',
+      options: [
+        'Зависимость объема требуемой памяти от размера обрабатываемых данных',
+        'Зависимость количества итераций от размера обрабатываемых данных',
+        'Зависимость количества выполняемых основных операций от объёма входа',
+        'Зависимость количества выполняемых основных операторов от размера доступной памяти'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 139,
+      text: 'При создании бинарного дерева поиска ключи поступали в следующей последовательности: 25, 15, 18, 10, 11, 7, 8, 17, 16. Из дерева удалили узел с ключом 18. Узел с каким значением был выбран замещающим?',
+      type: 'single',
+      options: ['16', '15', '17', '18'],
+      correctIndex: 2
+    },
+    {
+      id: 140,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма интерполяционного поиска в среднем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(log(log(n))', 'f(n)=Θ(n log(n))', 'f(n)=Θ(n)', 'f(n)=Θ(log(n))'],
+      correctIndex: 0
+    },
+    {
+      id: 141,
+      text: 'Имеется линейный односвязный список из n (n>2) узлов. Структура узла списка: struct Tnode { Tdata data; Tnode* next; } L - указатель на его начало. Укажите группу операторов, которые обеспечат корректное удаление двух узлов из начала списка L:',
+      type: 'single',
+      options: [
+        'q1=L; L=L->next->next; q2=L; delete q1; delete q2;',
+        'q1=L; q2=L; L=q2->next; delete q1; delete q2;',
+        'q1=L; q2=L->next; L=L->next->next; delete q1; delete q2;',
+        'q1=L; delete q1; q2=q1; L=q2->next; delete q2;'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 142,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска в ширину на списке смежных вершин, если V - количество вершин в графе, а E - количество ребер?',
+      type: 'single',
+      options: ['f(n)=O(log(E))', 'f(n)=O(V)', 'f(n)=O(E)', 'f(n)=O(V²)'],
+      correctIndex: 3
+    },
+    {
+      id: 143,
+      text: 'При создании бинарного дерева поиска ключи поступали в следующей последовательности: 25, 12, 13, 10, 11, 7, 8, 44, 42. В это дерево был вставлен узел с ключом 6. В какое поддерево и какого узла был вставлен узел?',
+      type: 'single',
+      options: [
+        'В левое поддерево узла 42',
+        'В левое поддерево узла 13',
+        'В левое поддерево узла 11',
+        'В левое поддерево узла 7'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 144,
+      text: 'Дан рекурсивный алгоритм: void F (int n) { cout << n << endl; if (n < 5) { F(n+1); F(n+2); F(n*3); } } Найдите сумму чисел, которые будут выделены при вызове F(2). (В поле ответа - только число)',
+      type: 'input',
+      correctAnswer: '79'
+    },
+    {
+      id: 145,
+      text: 'Структура данных массив отображается на физическом уровне в структуру хранения:',
+      type: 'single',
+      options: ['вектор', 'граф', 'сеть', 'список'],
+      correctIndex: 0
+    },
+    {
+      id: 146,
+      text: 'Что такое алгоритм:',
+      type: 'single',
+      options: [
+        'Последовательность вычислительных шагов, преобразующих входные величины в выходные',
+        'Любая вычислительная процедура',
+        'Последовательность вычислительных шагов, преобразующих выходные величины во входные',
+        'Инструмент, предназначенный для постановки вычислительной задачи'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 147,
+      text: 'Как называется последовательность вычислительных шагов, преобразующих входные величины в выходные:',
+      type: 'single',
+      options: ['Структуры', 'Алгоритмы', 'Данные', 'Информация'],
+      correctIndex: 1
+    },
+    {
+      id: 148,
+      text: 'Что определяет структура данных?',
+      type: 'single',
+      options: [
+        'Множество данных',
+        'Множество отношений между данными',
+        'Множество данных и отношений между ними',
+        'Множество данных и множество операций над ними'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 149,
+      text: 'Какие существуют уровни представления данных (согласно American National Standards Institute - ANSI):',
+      type: 'single',
+      options: [
+        'Внешний, внутренний',
+        'Абстрактный, конкретный',
+        'Пользовательский, концептуальный, физический',
+        'Программный, аппаратный'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 150,
+      text: 'Когда алгоритм считается корректным?',
+      type: 'single',
+      options: [
+        'Когда для каждого вывода результатом его работы является корректный вывод',
+        'Когда для каждого вывода результатом его работы является корректный ввод',
+        'Когда он может выдать ответ, отличный от ожидаемого',
+        'Когда для каждого ввода результатом его работы является корректный вывод'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 151,
+      text: 'Какое требование предъявляется к спецификации алгоритма?',
+      type: 'single',
+      options: [
+        'Спецификация алгоритма должна предоставлять точное описание процедуры, которую требуется выполнить',
+        'Спецификация алгоритма должна предоставлять примерное описание процедуры, которую требуется выполнить',
+        'Спецификация алгоритма должна предоставлять точное вычисление',
+        'Спецификация алгоритма должна предоставлять вычисление до сотой составляющей'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 152,
+      text: 'Как представляются данные в памяти компьютера?',
+      type: 'single',
+      options: [
+        'В виде последовательности инструкций',
+        'В виде последовательности битов',
+        'В виде последовательности операций',
+        'В виде последовательности операндов'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 153,
+      text: 'Что называют структурой данных?',
+      type: 'single',
+      options: [
+        'Множество элементов данных и внешних связей между ними',
+        'Множество алгоритмов и внутренних связей между ними',
+        'Множество элементов данных и внутренних связей между ними',
+        'Множество данных алгоритмов и внешних связей между ними'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 154,
+      text: 'Как называют множество элементов данных и внутренних связей между ними?',
+      type: 'single',
+      options: ['Система "клиент-сервер"', 'Алгоритм', 'Спецификация алгоритма', 'Структура данных'],
+      correctIndex: 3
+    },
+    {
+      id: 155,
+      text: 'Что такое модель?',
+      type: 'single',
+      options: [
+        'Система, исследование которой служит средством для получения информации о другой системе, представление некоторого реального процесса, устройства или концепции',
+        'Система, исследование которой служит средством для получения информации о другой системе, представление некоторого абстрактного процесса, устройства или концепции',
+        'Более эффективная система',
+        'Система, в которой один из алгоритмов считается эффективнее другого'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 156,
+      text: 'Что измеряется для оценки вычислительной сложности алгоритма?',
+      type: 'single',
+      options: [
+        'Зависимость количества выполняемых основных операций от размера обрабатываемых данных',
+        'Зависимость выполняемых операторов от размера обрабатываемых данных',
+        'Зависимость объема требуемой памяти от размера обрабатываемых данных',
+        'Зависимость количества временной (вычислительной) сложности алгоритма определяется количеством входных данных'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 157,
+      text: 'Временная (вычислительная) сложность алгоритма определяется количеством входных данных. Для простоты входные данные представляются параметром n. Этот параметр пропорционален величине обрабатываемого набора данных и может обозначать:',
+      type: 'single',
+      options: [
+        'Размер массива или файла',
+        'Количество функций в программе',
+        'Размер занимаемой памяти при сортировке или поиске',
+        'Количество основных операций'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 158,
+      text: 'Какие основные операции следует учитывать при оценке временной (вычислительной) сложности алгоритмов поиска:',
+      type: 'single',
+      options: [
+        'Операции сравнения',
+        'Операции сравнения и перемещения',
+        'Операции сравнения и сложения',
+        'Операции сложения и перемещения'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 159,
+      text: 'Какие существуют случаи при выполнении алгоритмов:',
+      type: 'single',
+      options: [
+        'Общий, частный и оптимальный',
+        'Эффективный и неэффективный',
+        'Наилучший, средний и наихудший',
+        'Средний и наихудший'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 160,
+      text: 'Для оценки порядка роста функций, описывающих вычислительную сложность алгоритмов, используются асимптотические обозначения (символики) или нотации. Что обозначает запись f(n)=Ω(g(n))?',
+      type: 'single',
+      options: [
+        'Множество всех функций, порядок роста которых при достаточно больших n не меньше (больше или равен) некоторой константы c, умноженной на значение функции g(n)',
+        'Множество всех функций, порядок роста которых при достаточно больших n не превышает (меньше или равен) некоторую константу c, умноженную на значение функции g(n)',
+        'Множество всех функций, порядок роста которых ограничен сверху и снизу функцией g(n) с точностью до постоянных множителей c1 и c2 соответственно',
+        'Множество всех функций, порядок роста которых не ограничен сверху и снизу функцией g(n) с точностью до постоянных множителей c1 и c2 соответственно'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 161,
+      text: 'Для оценки порядка роста функций, описывающих вычислительную сложность алгоритмов, используются асимптотические обозначения (символики) или нотации. Что обозначает запись f(n)=Omera(g(n))?',
+      type: 'single',
+      options: [
+        'Асимптотически точная оценка',
+        'Асимптотическая верхняя граница',
+        'Асимптотическая нижняя граница',
+        'Нет такой нотации'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 162,
+      text: 'Укажите правильную аналогию между асимптотическим сравнением двух функций f и g для обозначения f(n)=O(g(n)) и сравнением двух действительных чисел a и b:',
+      type: 'single',
+      options: ['a = b', 'a ≤ b', 'a ≥ b', 'a < b'],
+      correctIndex: 1
+    },
+    {
+      id: 163,
+      text: 'Как называется алгоритм, который напрямую или через другие вспомогательные алгоритмы вызывает сам себя?',
+      type: 'single',
+      options: ['Рекурсивный', 'Линейный', 'Разветвляющийся', 'Циклический'],
+      correctIndex: 0
+    },
+    {
+      id: 164,
+      text: 'Что определяет понятие «глубина рекурсии» для рекурсивной функции?',
+      type: 'single',
+      options: [
+        'Наибольшее одновременное количество рекурсивных обращений функции',
+        'Количество вызовов внешних функции',
+        'Количество операторов вызова функции в самой функции',
+        'Количество операторов в рекурсивной функции'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 165,
+      text: 'Что определяет понятие "глубина рекурсии" для рекурсивной функции?',
+      type: 'single',
+      options: [
+        'Количество внешних вызовов',
+        'Количество рекурсивных вызовов на одном уровне',
+        'Максимальное количество одновременно активных рекурсивных вызовов',
+        'Общее количество рекурсивных вызовов'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 166,
+      text: 'Рекурсия имеет место, если решение задачи сводится к разделению ее на меньшие подзадачи, выполняемые с помощью одного и того же алгоритма. Когда должен завершиться процесс разбиения задачи на подзадачи?',
+      type: 'single',
+      options: [
+        'Когда достигается простейшее возможное решение',
+        'Когда результат не будет получен',
+        'Когда возникнет переполнение стека',
+        'Когда завершиться ввод исходных данных'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 167,
+      text: 'Что такое инвариант цикла?',
+      type: 'single',
+      options: [
+        'Логическое выражение, истинное после каждого прохода тела цикла и перед началом выполнения цикла, зависящее от переменных, изменяющихся в теле цикла',
+        'Логическое выражение, истинное после первого прохода тела цикла и в конце выполнения цикла, зависящее от переменных, изменяющихся в теле цикла',
+        'Логическое выражение, истинное после каждого прохода тела цикла и перед началом выполнения цикла, зависящее от констант, изменяющихся в теле цикла',
+        'Логическое выражение, истинное после первого прохода тела цикла и в конце выполнения цикла, зависящее от переменных, изменяющихся в теле цикла'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 168,
+      text: 'Для чего нужен инвариант цикла?',
+      type: 'single',
+      options: [
+        'Для обеспечения правильного жизненного цикла',
+        'Для повышения эффективности алгоритма',
+        'Для проверки корректности алгоритма',
+        'Для одновременной работы с несколькими массивами'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 169,
+      text: 'Если на вход подается последовательность (31,41,59,26,41,58), то какой должен быть вывод алгоритма сортировки?',
+      type: 'single',
+      options: ['(31,26,41,41,58,59)', '(41,31,41,26,58,59)', '(58,31,41,41,26,59)', '(26,31,41,41,58,59)'],
+      correctIndex: 3
+    },
+    {
+      id: 170,
+      text: 'Что проверяет условие Айверсона в алгоритме сортировки методом простого обмена?',
+      type: 'single',
+      options: [
+        'Наличие обменов в текущем проходе массива',
+        'Наличие сравнений и обменов в текущем проходе массива',
+        'Количество обменов в текущем проходе массива',
+        'Наличие сравнений в текущем проходе массива'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 171,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма сортировки подсчетом (Counting sort) в среднем и наилучшем случаях?',
+      type: 'single',
+      options: ['f(n)=О(n)', 'f(n)=О(n²)', 'f(n)=О(n+k)', 'f(n)=О(log(n))'],
+      correctIndex: 2
+    },
+    {
+      id: 172,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма сортировки шейкерным методом (с условием Айверсона) в наилучшем случае?',
+      type: 'single',
+      options: ['f(n)=О(log(n))', 'f(n)=О(n²)', 'f(n)=О(n)', 'f(n)=О(n log(n))'],
+      correctIndex: 2
+    },
+    {
+      id: 173,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма быстрой сортировки методом Шелла в наихудшем случае?',
+      type: 'single',
+      options: ['f(n)=О(log(n))', 'f(n)=О(n²)', 'f(n)=О(n)', 'f(n)=О(n log(n))'],
+      correctIndex: 1
+    },
+    {
+      id: 174,
+      text: 'Суть алгоритма сортировки методом Шелла заключается в:',
+      type: 'single',
+      options: [
+        'отдельной сортировке элементов, отстоящих друг от друга на расстоянии h, уменьшающейся на каждом проходе массива до значения 1',
+        'чередовании проходов по сортируемому массиву слева-направо и справа-налево',
+        'отдельной сортировке частей массива относительно опорного элемента',
+        'попарном сравнении элементов массива с целью выбора максимального из них'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 175,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма пирамидальной сортировки (Heapsort) в среднем и наихудшем случаях?',
+      type: 'single',
+      options: ['f(n)=ϴ(n log(n))', 'f(n)=ϴ(log(n))', 'f(n)=ϴ(n²)', 'f(n)=ϴ(n)'],
+      correctIndex: 0
+    },
+    {
+      id: 176,
+      text: 'Алгоритм сортировки подсчетом (counting sort) имеет следующие характеристики эффективности:',
+      type: 'single',
+      options: [
+        'Временная (вычислительная) сложность - f(n)=ϴ(n), дополнительная память - f(n)=ϴ(1)',
+        'Временная (вычислительная) сложность - f(n)=ϴ(n log(n)), дополнительная память - f(k)=ϴ(k)',
+        'Временная (вычислительная) сложность - f(n)=ϴ(n log(n)), дополнительная память - f(n)=ϴ(n²)',
+        'Временная (вычислительная) сложность - f(n)=ϴ(n), дополнительная память - f(k)=ϴ(k)'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 177,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма сортировки слиянием (Mergesort) в среднем и наихудшем случаях?',
+      type: 'single',
+      options: ['f(n)=ϴ(n log(n))', 'f(n)=ϴ(log(n))', 'f(n)=ϴ(n²)', 'f(n)=ϴ(n)'],
+      correctIndex: 0
+    },
+    {
+      id: 178,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма бинарного (двоичного) поиска в среднем и худшем случаях?',
+      type: 'single',
+      options: ['f(n)=ϴ(n log(n))', 'f(n)=ϴ(log(n))', 'f(n)=ϴ(n²)', 'f(n)=ϴ(n)'],
+      correctIndex: 1
+    },
+    {
+      id: 179,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма бинарного (двоичного) поиска в худшем случае?',
+      type: 'single',
+      options: ['f(n)=ϴ(n log(n))', 'f(n)=ϴ(log(n))', 'f(n)=ϴ(n²)', 'f(n)=ϴ(n)'],
+      correctIndex: 1
+    },
+    {
+      id: 180,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма интерполяционного поиска в худшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(log(log(n))', 'f(n)=Θ(n)'],
+      correctIndex: 1
+    },
+    {
+      id: 181,
+      text: 'Идея алгоритма бинарного поиска основана на:',
+      type: 'single',
+      options: [
+        'делении области поиска на две части',
+        'выборе новой области поиска по расстоянию между ключом и текущим значением элемента',
+        'сравнении каждого элемента с искомым',
+        'использовании хеш-таблицы'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 182,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска хешированием в худшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(n)', 'f(n)=Θ(log(n))', 'f(n)=Θ(n²)', 'f(n)=Θ(1)'],
+      correctIndex: 0
+    },
+    {
+      id: 183,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма прямого поиска в тексте по образцу в худшем случае?',
+      type: 'single',
+      options: ['f(n, m)=Θ(log(n*m))', 'f(n)=Θ(n)', 'f(n)=Θ(n²)', 'f(n, m)=Θ(log(n+m))'],
+      correctIndex: 1
+    },
+    {
+      id: 184,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма поиска в тексте по образцу методом Кнута-Морриса-Пратта в лучшем случае?',
+      type: 'single',
+      options: ['f(n)=Θ(n)', 'f(n)=Θ(n²)', 'f(n, m)=Θ(log(n+m))', 'f(n, m)=Θ(log(n*m))'],
+      correctIndex: 0
+    },
+    {
+      id: 185,
+      text: 'В каких случаях алгоритм Кнута-Морриса-Пратта дает подлинный выигрыш по сравнению с другими алгоритмами поиска в тексте по образцу?',
+      type: 'single',
+      options: [
+        'Когда неудачному сравнению образца с текстом предшествовало некоторое число совпадений',
+        'Когда текст предварительно отсортирован',
+        'Когда образец предварительно отсортирован',
+        'Когда полное сравнение образца с текстом произошло на первом этапе сравнения'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 186,
+      text: 'В основе алгоритма Кнута-Морриса-Пратта используется:',
+      type: 'single',
+      options: ['Таблица префиксов', 'Условие Айверсона', 'Хэш-таблица', 'Таблица смещений («стоп-символов»)'],
+      correctIndex: 0
+    },
+    {
+      id: 187,
+      text: 'В основе алгоритма Рабина-Карпа используется:',
+      type: 'single',
+      options: ['Хэш-таблица (хэш-функция)', 'Условие Айверсона', 'Таблица смещений («стоп-символов»)', 'Таблица префиксов'],
+      correctIndex: 0
+    },
+    {
+      id: 188,
+      text: 'Укажите, какими свойствами должна обладать структура данных, предназначенная для хранения среднесуточной температуры воздуха за каждый день месяца, если при ее использовании в программе требуется обращаться и ко всем элементам сразу, и к каждому элементу в отдельности:',
+      type: 'single',
+      options: ['Однородная', 'Сортированная', 'Несортированная', 'Неоднородная'],
+      correctIndex: 0
+    },
+    {
+      id: 189,
+      text: 'Какими свойствами можно характеризовать динамическую структуру данных:',
+      type: 'single',
+      options: [
+        'Размер может изменяться во время работы программы',
+        'Должна быть линейной',
+        'Формат элементов может изменяться во время работы программы',
+        'Доступ к элементам произвольный'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 190,
+      text: 'Какие операции необходимо реализовать при разработке программы управления отдельным элементом структуры данных:',
+      type: 'single',
+      options: [
+        'Добавление нового элемента',
+        'Сортировка по различным полям структуры',
+        'Уничтожение структуры',
+        'Инициализация структуры'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 191,
+      text: 'Укажите свойство, характеризующее структуру данных Стек:',
+      type: 'single',
+      options: [
+        'Линейный список с одной вершиной',
+        'Линейный список с двумя вершинами',
+        'Доступ возможен к произвольному элементу',
+        'Удаление (выборка) возможно произвольного элемента'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 192,
+      text: 'Имеется описание структуры узла линейного односвязного списка struct Tnode{ Tdata data; XXXX next;}; Какое определение должно быть на месте XXXX?',
+      type: 'single',
+      options: ['Tnode', '*Tnode', 'void', 'int'],
+      correctIndex: 1
+    },
+    {
+      id: 193,
+      text: 'Укажите свойства, характеризующие структуру данных Дек:',
+      type: 'single',
+      options: [
+        'Вставка нового элемента возможна в начало и в конец списка',
+        'Линейный список с произвольным количеством вершин',
+        'Вставка нового элемента возможна только в начало списка',
+        'Удаление элемента возможно из произвольной позиции'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 194,
+      text: 'Какой линейный список подойдет лучше для реализации структуры данных, в которой требуется часто перемещаться как слева направо, так и справа налево?',
+      type: 'single',
+      options: ['Очередь', 'Стек', 'Дек', 'Линейный односвязный список'],
+      correctIndex: 2
+    },
+    {
+      id: 195,
+      text: 'Имеется линейный однонаправленный список из n (n>1) узлов. Структура узла списка struct Tnode{ Tdata data; Tnode* next;}; L - указатель на его вершину. Укажите группу операторов, которые обеспечат корректную вставку в вершину списка L нового узла, адрес которого хранит указатель qq:',
+      type: 'single',
+      options: [
+        'qq->next=L; L=qq;',
+        'L=qq; qq->next=L;',
+        'qq=L; qq->next=L;',
+        'L=qq->next; qq->next=L;'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 196,
+      text: 'Имеется указатель q на узел в середине линейного однонаправленного списка со структурой узла struct Tnode{ Tdata data; Tnode* next;}; Требуется удалить узел, ссылку на который хранит указатель q. Какую последовательность операторов необходимо выполнить, чтобы корректно выполнилась операция удаления узла?',
+      type: 'single',
+      options: [
+        'q1=q->next; *q=*q1; delete q1;',
+        '(*q)=*(q->next); delete (q->next);',
+        'delete (q->next); (*q)=*(q->next);',
+        'q1=q->next; *q=*q1; delete q1;'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 197,
+      text: 'Как лучше реализовать линейный связный список для задачи, в которой часто требуется добавлять узел в конец списка?',
+      type: 'single',
+      options: ['Очередь', 'Стек', 'Линейный односвязный список', 'Дек'],
+      correctIndex: 0
+    },
+    {
+      id: 198,
+      text: 'Какое минимальное количество операторов потребуется выполнить алгоритму при исключении (не удалении) узла, на который указывает указатель q, из линейного двусвязного списка?',
+      type: 'single',
+      options: ['1', '2', '3', '4'],
+      correctIndex: 1
+    },
+    {
+      id: 199,
+      text: 'Какую операцию в линейном двунаправленном списке выполняют следующие операторы q->prev->next=q->next; q->next->prev=q->prev; ? Где q указатель на отдельный узел списка, расположенный в середине списка:',
+      type: 'single',
+      options: [
+        'Удаление узла по указателю q',
+        'Вставка нового узла по указателю q',
+        'Вставка нового узла после элемента, ссылку на который хранит указатель q',
+        'Обмен значениями двух узлов'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 200,
+      text: 'Какая экономная по памяти структура данных используется для реализации кольцевой (циклической) очереди?',
+      type: 'single',
+      options: ['Массив', 'Линейный двунаправленный список', 'Линейный однонаправленный список', 'Бинарное дерево'],
+      correctIndex: 0
+    },
+    {
+      id: 201,
+      text: 'Имеется некоторая структура данных, в которую заносятся упорядоченные по возрастанию символы. Считывание данных из этой структуры даёт результат: F, E, D, C, B, A. Чем является эта структура данных?',
+      type: 'single',
+      options: ['Очередь', 'Дерево', 'Стек', 'Связный список'],
+      correctIndex: 2
+    },
+    {
+      id: 202,
+      text: 'Имеется следующее оптимальное кодовое дерево (ОКД). Закодировано 111 0 0 10 10 0 110 0 10 0',
+      type: 'single',
+      options: ['BDDCCDADCD', 'ABDCDCDCD', 'DDDDDCCBA', 'ABCCCDDDDD'],
+      correctIndex: 0
+    },
+    {
+      id: 203,
+      text: 'Какой код будет получен из входной строки символов 11112234444 при использовании алгоритма RLE?',
+      type: 'single',
+      options: ['4 1 2 2 1 3 4 4', '4 1 2 2 1 3 3 4', '1 4 2 2 3 1 4 3', '(4)1 (2)2 (1)3 (3)4'],
+      correctIndex: 1
+    },
+    {
+      id: 204,
+      text: 'Какой алгоритм реализует стратегию «разделяй и властвуй»?',
+      type: 'single',
+      options: ['Quick sort', 'Bubble sort', 'Insertion sort', 'Selection sort'],
+      correctIndex: 0
+    },
+    {
+      id: 205,
+      text: 'Сколько байт бинарного файла занимает число 0 в двоичном формате?',
+      type: 'input',
+      correctAnswer: '1'
+    },
+    {
+      id: 206,
+      text: 'Что такое структурированный протокол?',
+      type: 'single',
+      options: [
+        'Тип сохраненного кластера',
+        'Простейший способ записи кластеров данных в файл',
+        'Сетевые правила для миграции бинарных файлов',
+        'Простой формат файлов для доступа из любой среды'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 207,
+      text: 'Каков главный недостаток хеш-таблиц?',
+      type: 'single',
+      options: [
+        'Есть такой же вопрос с другими вариантами ответа, где нет "статического распределения памяти", но есть про фиксированное количество элементов'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 208,
+      text: 'Имеется идеально сбалансированное двоичное дерево (не явл. деревом поиска). Обход слева-направо inorder: 2 4 6 8 10 12 14.',
+      type: 'single',
+      options: ['Корень = 8', 'Корень = 6', 'Корень = 10', 'Корень = 4'],
+      correctIndex: 0
+    },
+    {
+      id: 209,
+      text: 'Что такое бит?',
+      type: 'single',
+      options: [
+        'Единица измерения количества информации. 1 бит информации — символ или сигнал, который может принимать два значения: включено или выключено, да или нет, высокий или низкий, заряженный или незаряженный; в двоичной системе исчисления это 1 (единица) или 0 (ноль)'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 210,
+      text: 'Почему при записи элемента в бинарное дерево в параметры передается указатель на указатель на узел?',
+      type: 'single',
+      options: ['Чтобы можно было его изменить', 'Для экономии памяти', 'Для ускорения доступа', 'Для рекурсивного вызова'],
+      correctIndex: 0
+    },
+    {
+      id: 211,
+      text: 'Почему у ддп (двоичное дерево поиска) высокая эффективность поиска и сортировки?',
+      type: 'single',
+      options: [
+        'Эффективность поиска по дереву напрямую связана с его сбалансированностью, то есть с максимальной разницей между глубиной левого и правого поддерева среди всех вершин. Имеется два крайних случая – сбалансированное бинарное дерево (где каждый уровень имеет полный набор вершин) и вырожденное дерево, где на каждый уровень приходится по одной вершине. Вырожденное дерево эквивалентно связанному списку.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 212,
+      text: 'Почему расстояние от самой короткой ветки до самой длинной в кчд (красно-черное дерево) различается не более чем в 2 раза?',
+      type: 'single',
+      options: ['В короткой только чёрные, а в длинное ещё столько же красных'],
+      correctIndex: 0
+    },
+    {
+      id: 213,
+      text: 'Что хорошо работает на кчд (красно-черное дерево)?',
+      type: 'single',
+      options: ['Ассоциативный массив', 'Стек', 'Очередь', 'Связный список'],
+      correctIndex: 0
+    },
+    {
+      id: 214,
+      text: 'Как может рассматриваться каждый элемент хэш-таблицы в организации ключей претерпевших коллизию с точки зрения производительности?',
+      type: 'single',
+      options: [
+        'Как переполненный связанный список',
+        'Как элемент, расположенный по методу открытой адресации',
+        'Как элемент, пропущенный через двойное хеширование',
+        'Как корень пустого дерева'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 215,
+      text: 'Каково наибольшее число ребер у графа (без треугольников) с n вершинами?',
+      type: 'single',
+      options: ['n(n-1)/2', 'n-1', 'n²', '2n'],
+      correctIndex: 0
+    },
+    {
+      id: 216,
+      text: 'Сколько места требуется матрице смежности графа как функции от числа n вершин и числа m ребер?',
+      type: 'input',
+      correctAnswer: 'n^2'
+    },
+    {
+      id: 217,
+      text: 'Какая пространственная сложность описывает матрицу смежности графа как функции от числа n вершин и числа m ребер?',
+      type: 'single',
+      options: ['O(n²)', 'O(m)', 'O(n+m)', 'O(n log n)'],
+      correctIndex: 0
+    },
+    {
+      id: 218,
+      text: 'Какое из следующих времен выполнения лучше всего описывает простую реализацию алгоритма Дейкстры для графов, представленных в виде списков смежности? n и m обозначают соответственно число вершин и ребер входного графа.',
+      type: 'single',
+      options: ['O(n²+m)', 'O(mLog(n))', 'O(n log n)', 'O(n³)'],
+      correctIndex: 0
+    },
+    {
+      id: 219,
+      text: 'В каких случаях в массивах меняется порядок хранения двоичных файлов по сравнению с их хранением в памяти компьютера?',
+      type: 'single',
+      options: [
+        'При использовании разных архитектур (little-endian vs big-endian)',
+        'При сжатии данных',
+        'При шифровании',
+        'Никогда не меняется'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 220,
+      text: 'Почему не рекомендуется открывать общий доступ к структурированному протоколу?',
+      type: 'single',
+      options: [
+        'Если вы не будете знать тип кластера, файл будет чрезвычайно сложно декодировать. По этой причине файлы структурированного протокола не рекомендуется использовать для совместного доступа к данным или для хранения данных в больших организациях, где возможна потеря информации о типе кластера.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 221,
+      text: 'Для чего созданы файлы, объединяющие текстовые(XML) и битовые форматы?',
+      type: 'single',
+      options: [
+        'Благодаря этому используются преимущества двоичных файлов, такие как эффективное использование памяти и высокая скорость записи. Кроме этого, в XML формате сохраняется структура данных и информация о них. Это позволяет очень легко считывать и находить информацию в файле. Обычно двоичные и XML данные разделены на два файла, файл с расширением .tdm для XML данных и файл с расширением .tdx для двоичных данных.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 222,
+      text: 'Для чего созданы файлы, объединяющие текстовые(XML) и битовые форматы?',
+      type: 'single',
+      options: [
+        'Благодаря этому используются преимущества двоичных файлов, такие как эффективное использование памяти и высокая скорость записи. Кроме этого, в XML формате сохраняется структура данных и информация о них. Это позволяет очень легко считывать и находить информацию в файле. Обычно двоичные и XML данные разделены на два файла, файл с расширением .tdm для XML данных и файл с расширением .tdx для двоичных данных.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 223,
+      text: 'От чего зависит эффективность алгоритма Прима?',
+      type: 'single',
+      options: [
+        'Производительность алгоритма Прима зависит от выбранной реализации приоритетной очереди. Асимптотика алгоритма зависит от способа хранения графа и способа хранения вершин, не входящих в дерево'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 224,
+      text: 'В чем проигрывает алгоритм Крускала алгоритму Прима?',
+      type: 'single',
+      options: [
+        'Алгоритм Прима лучше работает с плотным графом, имеющим гораздо больше ребер, чем вершин.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 225,
+      text: 'Как строить минимальное связанное дерево алгоритмом Прима?',
+      type: 'single',
+      options: [
+        'На вход алгоритма подаётся связный неориентированный граф. Для каждого ребра задаётся его стоимость. Сначала берётся произвольная вершина и находится ребро, инцидентное данной вершине и обладающее наименьшей стоимостью. Найденное ребро и соединяемые им две вершины образуют дерево. Затем, рассматриваются рёбра графа, один конец которых — уже принадлежащая дереву вершина, а другой — нет; из этих рёбер выбирается ребро наименьшей стоимости. Выбираемое на каждом шаге ребро присоединяется к дереву. Рост дерева происходит до тех пор, пока не будут исчерпаны все вершины исходного графа. Результатом работы алгоритма является остовное дерево минимальной стоимости.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 226,
+      text: 'Как строить минимальное связанное дерево алгоритмом Крускала?',
+      type: 'single',
+      options: [
+        'В начале текущее множество рёбер устанавливается пустым. Затем, пока это возможно, проводится следующая операция: из всех рёбер, добавление которых к уже имеющемуся множеству не вызовет появление в нём цикла, выбирается ребро минимального веса и добавляется к уже имеющемуся множеству. Когда таких рёбер больше нет, алгоритм завершён. Подграф данного графа, содержащий все его вершины и найденное множество рёбер, является его основным деревом минимального веса.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 227,
+      text: 'Где работает быстрее алгоритм Крускала в отличии от алгоритма Прима?',
+      type: 'single',
+      options: ['Алгоритм Крускала лучше работает с разреженными графами.'],
+      correctIndex: 0
+    },
+    {
+      id: 228,
+      text: 'Выберите неверный способ представления графа',
+      type: 'single',
+      options: [
+        'Матрицей смежности;',
+        'Матрицей инцидентности;',
+        'Список смежности;',
+        'Матрицей замыкания;',
+        'Массивом дуг;'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 229,
+      text: 'Классический алгоритм Дейкстры предназначен для:',
+      type: 'single',
+      options: [
+        'нахождения кратчайшего расстояния между двумя вершинами в ациклическом взвешенном графе',
+        'нахождения кратчайшего расстояния между двумя вершинами только в циклическом взвешенном графе',
+        'нахождения кратчайшего расстояния между двумя вершинами в произвольном взвешенном графе при отсутствии дуг отрицательного веса',
+        'нахождения расстояния между всеми вершинами в произвольном взвешенном графе'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 230,
+      text: 'Выберите неверный термин (тот, который неприменим к графам)',
+      type: 'single',
+      options: [
+        'Ориентированный граф;',
+        'Двудольный граф;',
+        'Ациклический граф;',
+        'Все термины верны;',
+        'Циклический граф;'
+      ],
+      correctIndex: 4
+    },
+    {
+      id: 231,
+      text: 'Центром орграфа G = (V, E) называется (множественный выбор)',
+      type: 'single',
+      options: [
+        'Центр графа — это множество всех вершин с минимальным эксцентриситетом. То есть множество всех вершин A, для которой максимальное расстояние d(A,B) до других вершин B минимально. Эквивалентно, это множество вершин с эксцентриситетом, равным радиусу графа.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 232,
+      text: 'Укажите свойства свободных деревьев (множественный выбор)',
+      type: 'single',
+      options: [
+        'Свободное дерево или некорневое дерево — это связный неориентированный граф без циклов. Вершины, имеющие одного соседа, называются листьями дерева, остальные вершины называются внутренними узлами.'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 233,
+      text: 'В глубинном остовном лесу, построенном при обходе орграфа G = (V, E), различают (выделяют) (множественный выбор)',
+      type: 'single',
+      options: [
+        'сильносвязанные компоненты глубинного остовного леса',
+        'обратные дуги',
+        'поперечные дуги',
+        'прямые дуги',
+        'дуги дерева',
+        'паросочетания дуг'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 234,
+      text: 'Укажите неверное высказывание: "Поиск в ширину на взвешенном неориентированном графе предназначен (может быть использован) для"',
+      type: 'single',
+      options: [
+        'определения циклов на графе',
+        'определения кратчайшего расстояния между парой узлов графа',
+        'отыскания какого-либо цикла на заданном графе',
+        'получения глубинного остовного леса',
+        'систематического обхода всех вершин (узлов) графа'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 235,
+      text: '"Максимальное множество вершин графа, в котором существуют пути из любой вершины в любую другую вершину" - это ...',
+      type: 'single',
+      options: [
+        'сильно связная компонента графа',
+        'минимальное покрытие графа',
+        'редуцированный орграф',
+        'максимальное покрытие графа',
+        'максимальное паросочетание графа'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 236,
+      text: 'Пусть дан связанный неориентированный граф G=(V, E). Отметьте те алгоритмы (полные варианты, возможно с некоторой адаптацией алгоритма), которые можно использовать для решения следующей задачи: построить остовное дерево минимальной стоимости. (множественный выбор)',
+      type: 'single',
+      options: [
+        'алгоритм Крускала',
+        'алгоритм Флойда',
+        'метод поиска в глубину',
+        'алгоритм Прима',
+        'алгоритм Дейкстры',
+        'метод поиска в ширину',
+        'алгоритм Уоршелла'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 237,
+      text: 'Пусть дан связанный орграф G=(V, E), не имеющий петель. Отметьте те алгоритмы (полные варианты, возможно с некоторой адаптацией алгоритма), которые можно использовать для решения следующей задачи: требуется определить, является ли граф циклическим (множественный выбор)',
+      type: 'single',
+      options: [
+        'алгоритм Уоршелла',
+        'алгоритм Прима',
+        'метод поиска в ширину',
+        'алгоритм Флойда',
+        'метод поиска в глубину',
+        'алгоритм Крускала',
+        'алгоритм Дейкстры'
+      ],
+      correctIndex: 4
+    },
+    {
+      id: 238,
+      text: 'Пусть дан связанный неориентированный взвешенный граф G=(V, E). Отметьте те алгоритмы (полные варианты, возможно с некоторой адаптацией алгоритма), которые можно использовать для решения следующей задачи: определить такой подграф G=(V, E), чтобы сумма весов дуг, принадлежащих E, была бы минимальна. (множественный выбор)',
+      type: 'single',
+      options: [
+        'алгоритм Уоршелла',
+        'метод поиска в глубину',
+        'метод поиска в ширину',
+        'алгоритм Дейкстры',
+        'алгоритм Прима',
+        'алгоритм Крускала',
+        'алгоритм Флойда'
+      ],
+      correctIndex: 5
+    },
+    {
+      id: 239,
+      text: 'Пусть дан связанный орграф G=(V, E), причем все дуги имеют неотрицательный вес. Отметьте те алгоритмы (полные варианты, возможно с некоторой адаптацией алгоритма), которые можно использовать для решения следующей задачи: Требуется определить кратчайшее расстояние от вершины до вершины у. (множественный выбор)',
+      type: 'single',
+      options: [
+        'метод поиска в ширину',
+        'алгоритм Уоршелла',
+        'алгоритм Прима',
+        'алгоритм Дейкстры',
+        'метод поиска в глубину',
+        'алгоритм Флойда',
+        'алгоритм Крускала'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 240,
+      text: 'Пусть дан связанный невзвешенный (и непомеченный) орграф G=(V, E). Отметьте те алгоритмы (полные варианты, возможно с некоторой адаптацией алгоритма), которые можно использовать для решения следующей задачи: Требуется определить кратчайшее расстояние между вершинами x и y. (множественный выбор)',
+      type: 'single',
+      options: [
+        'алгоритм Прима',
+        'алгоритм Флойда',
+        'метод поиска в глубину',
+        'алгоритм Уоршелла',
+        'метод поиска в ширину',
+        'алгоритм Дейкстры',
+        'алгоритм Крускала'
+      ],
+      correctIndex: 5
+    },
+    {
+      id: 241,
+      text: 'Пусть дан связанный неориентированный граф G=(V, E), в виде матрицы смежности. Отметьте те алгоритмы, которые имеют трудоемкость порядка O(N^3), где N – число вершин графа.',
+      type: 'single',
+      options: [
+        'метод поиска в глубину',
+        'алгоритм Прима',
+        'алгоритм Уоршелла',
+        'метод поиска в ширину',
+        'алгоритм Флойда',
+        'алгоритм Крускала',
+        'алгоритм Дейкстры'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 242,
+      text: 'Связный граф, не имеющий точек сочленения, называется (является) ... (множественный выбор) (укажите 2 правильных ответов)',
+      type: 'single',
+      options: [
+        'k-связным, причем к >= 2',
+        'покрытием графа G = (V, E)',
+        'двусвязным',
+        'паросочетанием графа G - (V, E)',
+        'к связным, причем к = 1',
+        'если между любой парой вершин и существует не менее разных путей (k > 1), таких, что, за исключением вершин v и w, ни одна из вершин, входящих в один путь, не входит ни в какой другой из этих путей.',
+        'свободным деревом'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 243,
+      text: 'Какому алгоритму соответствует следующий фрагмент: "На каждом шаге алгоритма находится ребро наименьшей стоимости (u, v) такое, что u и v и v \ u, затем вершина v переносится из множества v \ u в множество u. Этот процесс продолжается до тех пор, пока множество u не станет равным множеству v."',
+      type: 'single',
+      options: [
+        'алгоритму Прима',
+        'обходу графа методом поиска в ширину',
+        'решению задачи коммивояжера',
+        'алгоритму Крускала',
+        'обходу графа методом поиска в глубину',
+        'алгоритму Дейкстры',
+        'вычислению эксцентриситета графа'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 244,
+      text: 'Укажите описание алгоритма, которое может являться фрагментом построения остовного дерева минимальной стоимости алгоритмом Прима.',
+      type: 'single',
+      options: [
+        '"На каждом шаге алгоритма находится ребро наименьшей стоимости (u, v) такое, что u (x3) u и v (x3) v \ u, затем вершина v переносится из множества v \ u в множество u. Этот процесс продолжается до тех пор, пока множество u не станет равным множеству v."'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 245,
+      text: 'Определите хроматическое число графа',
+      type: 'single',
+      options: ['7', '4', '6', '5', '3', '2'],
+      correctIndex: 4
+    },
+    {
+      id: 246,
+      text: 'Определите задачу, решение которой предполагает использование алгоритма Крускала',
+      type: 'single',
+      options: [
+        'Проектирование такой топологии связей между компьютерами в компьютерной сети, при которой обеспечивался минимальный расход сетевого кабеля без учета топологических особенностей местности',
+        'Проектирование такой топологии связей между компьютерами в компьютерной сети, при которой обеспечивалась повышенная надежность соединений в следствие наличия избыточных каналов связи',
+        'Проектирование топологии типа "кольцо", при которой обеспечивался минимальный расход сетевого кабеля',
+        'Проектирование такой топологии сети типа "звезда", при которой обеспечивалась минимальный расход сетевого кабеля',
+        'Оптимизация трафика в компьютерной сети путем нахождения кратчайшего расстояния между двумя компьютерами в компьютерной сети'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 247,
+      text: 'Класс сортировок слиянием основан',
+      type: 'single',
+      options: [
+        'На нахождении наибольшего (наименьшего) из оставшихся неупорядоченных элементов',
+        'На нахождении места между меньшим (или равном) и большим (или равном) ключами в уже упорядоченной последовательности',
+        'На подсчете элементов меньших данному',
+        'На объединении двух или более упорядоченных последовательностей',
+        'На обмене элементом местами, если они неупорядочены'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 248,
+      text: 'Времени работы алгоритма соответствует???',
+      type: 'single',
+      options: [
+        'случай, когда после компиляции данного алгоритма в машинный код время работы программы будет минимальным',
+        'наиболее благоприятный случай, когда алгоритм работает меньше (быстрее) всего по времени, которое можно определить с помощью встроенного в компьютер таймера',
+        'наименее вероятная цепочка исполнения команд алгоритма',
+        'наименее неблагоприятный случай, когда алгоритм работает меньше (быстрее) всего по времени, которое можно определить с помощью встроенного в компьютер таймера',
+        'случай, когда после компиляции данного алгоритма в машинный код будет выполнено минимальное число машинных команд и, как следствие, время выполнения программы будет минимальным',
+        'случай, когда алгоритм выполняет меньшее число операций',
+        'случай, когда после компиляции данного алгоритма в машинный код программа будет содержать минимальное число машинных команд'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 249,
+      text: 'Пусть дан граф G=(V, E), V=(V1,...,V8), с матрицей смежности: Определите хроматическое число графа',
+      type: 'single',
+      options: ['8', '6', '7', '4', '3', '5'],
+      correctIndex: 4
+    },
+    {
+      id: 250,
+      text: 'Что из указанного образуется подмножеством узлов графа (множественный выбор)',
+      type: 'single',
+      options: ['поток', 'независимое множество', 'путь', 'эксцентриситет', 'точка сочленения графа', 'остовное дерево'],
+      correctIndex: 1
+    },
+    {
+      id: 251,
+      text: 'Укажите арифметическое выражение в постфиксной форме записи, которое полностью соответствует следующему арифметическому выражению в префиксной форме записи: +1+-2+3-+4*5+6 7 8 9',
+      type: 'single',
+      options: [
+        'P = 1 2*3 4 5*+6 7+8 9+-*',
+        'P = 1 2*3 4 5*+6 7+9+-*',
+        'P = 1 2 3 4 5 6*7+8-+9++',
+        'P = 1 2 3-+4 5+6 7 8 9+-+*+-',
+        'P = 1 2 3 4 5 6 7*+*8-+9++ 9++',
+        'P = 1 2 3 4 5+6 7 8 9+-+*+-'
+      ],
+      correctIndex: 4
+    },
+    {
+      id: 252,
+      text: 'Пусть дан граф G=(V, E), V=(V1,...,V6), с матрицей смежности: Определите хроматическое число графа',
+      type: 'single',
+      options: ['3', '6', '4', '5', '2'],
+      correctIndex: 2
+    },
+    {
+      id: 253,
+      text: 'Укажите верные соотношения (множественный выбор)',
+      type: 'single',
+      options: [
+        '2n^2 + 5n = o(n^3)',
+        '2n^2 + 5n = ω(n^3)',
+        '2n^2 + 5n = Θ(n^3)',
+        '2n^2 + 5n = Ω(n^3)'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 254,
+      text: 'Дана сеть N=(G, α), G=(V, E), α(e) пропускная способность дуги e. Определите максимальный поток через сеть N',
+      type: 'single',
+      options: ['9', '5', '4', '7', '3', '8', '6'],
+      correctIndex: 2
+    },
+    {
+      id: 255,
+      text: 'Какому алгоритму соответствует следующий фрагмент: "На каждом шаге рассматриваются в лексикографическом порядке дуги, исходящие из текущей вершины. Если дуга ведет к еще не посещенному узлу, то остальные еще не посещенные узлы, связанные дугой с текущим, помещаются в стек, алгоритм переходит к рассмотрению аналогичным образом такого узла, помечая как посещенный. Если у текущего узла связанных непосещенных узлов нет, то из стека «выталкивается» верхний элемент и алгоритм переходит к рассмотрению такого узла. Данный процесс продолжается до тех пор, пока в стеке содержится хотя бы один элемент".',
+      type: 'single',
+      options: [
+        'Обходу графа методом поиска в глубину',
+        'Алгоритму Прима',
+        'Алгоритму Крускала',
+        'Алгоритму Дейкстры'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 256,
+      text: 'Что из указанного является скалярной величиной для графа (множественный выбор)',
+      type: 'single',
+      options: [
+        'Пропускная способность',
+        'Поток',
+        'Сильно связанная компонента',
+        'Плотность графа',
+        'Цикл',
+        'Точка сочленения графа',
+        'Разрез'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 257,
+      text: 'Укажите описание алгоритма, которое может являться фрагментом алгоритма обхода методом поиска в ширину',
+      type: 'single',
+      options: [
+        '"На каждом шаге рассматриваются в лексикографическом порядке дуги, исходящие из текущей вершины. Еще не посещенные узлы, связанные дугой с текущим, помечаются и помещаются в очередь. Для обработки следующего узла из очереди «извлекается» очередной узел и обрабатывается аналогичным образом. Данный процесс продолжается до тех пор, пока в очереди содержится хотя бы один элемент."'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 258,
+      text: '«Жадные» алгоритмы (схемы поиска решений) ...',
+      type: 'single',
+      options: [
+        'являются эвристическими алгоритмами',
+        'включают этап возврата к предыдущему успешному шагу, в случае если текущий шаг поиска решений привел к неудаче',
+        'получили такое название из-за повышенных требований к памяти',
+        'получили такое название из-за повышенных требований к ресурсам ЭВМ',
+        'являются алгоритмами с полным перебором всех вариантов'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 259,
+      text: 'Определите хроматическое число графа',
+      type: 'single',
+      options: ['7', '2', '4', '6', '5', '3'],
+      correctIndex: 5
+    },
+    {
+      id: 260,
+      text: 'С помощью алгоритма Дейкстры определите наикратчайшее расстояние от вершины v0 до наиболее удаленной вершины графа',
+      type: 'single',
+      options: ['4', '5', '6', '7', '3'],
+      correctIndex: 1
+    },
+    {
+      id: 261,
+      text: 'Дана сеть N=(G, α), G=(V, E), α(e) пропускная способность дуги e. Определите максимальный поток через сеть N',
+      type: 'single',
+      options: ['6', '9', '7', '8', '5', '4'],
+      correctIndex: 1
+    },
+    {
+      id: 262,
+      text: 'На вход алгоритма построения дерева двоичного поиска (изначально дерево было пустое) была подана следующая последовательность чисел: 18, 20, 14, 10, 1, 16, 3, 17, 5, 40, 35, 45. Необходимо удалить корневой элемент. Определите элемент, который после этого будет корнем дерева.',
+      type: 'single',
+      options: ['20', '17', '14', '18', '16', '35', '1'],
+      correctIndex: 1
+    },
+    {
+      id: 263,
+      text: 'Как определить есть ли в неориентированном связном графе Эйлеров цикл?',
+      type: 'single',
+      options: [
+        'В графе все вершины имеют нечетную степень',
+        'В графе только две вершины, которые имеют четную степень',
+        'В графе все вершины имеют четную степень',
+        'В графе все вершины, которые имеют нечетную степень'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 264,
+      text: 'Что будет выведено при прямом обходе дерева?',
+      type: 'single',
+      options: [
+        'd b e a f c',
+        'b d e c f 1',
+        'a b d e c f',
+        'a b c d e f'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 265,
+      text: 'Укажите асимптотическую сложность операции удаления элемента в позиции i из массива размером n:',
+      type: 'single',
+      options: ['O(n²)', 'O(logn)', 'O(1)', 'O(n)'],
+      correctIndex: 3
+    },
+    {
+      id: 266,
+      text: 'Пример какой структуры данных изображен на рисунке?',
+      type: 'single',
+      options: ['стек', 'очередь', 'кольцо', 'дек'],
+      correctIndex: 3
+    },
+    {
+      id: 267,
+      text: 'Что хранит матрица смежности графа?',
+      type: 'single',
+      options: [
+        'Список ребер и их направления',
+        'Длину пути между вершинами графа',
+        'Список вершин',
+        'Только направления ребер'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 268,
+      text: 'Какую операцию можно использовать в качестве хэш-функции для целочисленных ключей?',
+      type: 'single',
+      options: [
+        'Операцию умножения ключа на размерность массива',
+        'Операцию взятие остатка от деление размерности массива на ключ',
+        'Операцию деления ключа на размерность массива',
+        'Операцию взятия остатка от деления ключа на размерность массива'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 269,
+      text: 'К недостаткам рекурсивного метода можно отнести?',
+      type: 'single',
+      options: [
+        'Возможность переполнения стековой памяти программного процесса',
+        'Меньшая точность результата вычислений',
+        'Расход времени на выделение и очистку стекового кадра в памяти',
+        'Возможность переполнения динамически распределяемой памяти программного процесса'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 270,
+      text: 'Остовное дерево - это:',
+      type: 'single',
+      options: [
+        'Подграф, полученный путем кратчайшего обхода всех вершин графа',
+        'Дерево, полученное путем удаления вершин, связанных с более чем половиной всех вершин в графе',
+        'Подграф, полученный путем удаления максимального числа ребер, без нарушения связности',
+        'Подграф, полученный путем удаления вершин, связанных со всеми остальными'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 271,
+      text: 'Нелинейными называются структуры данных, в которых:',
+      type: 'single',
+      options: [
+        'Связи между элементами не зависят от выполнения какого-либо условия',
+        'Связи между элементами не зависят от линейной упорядоченности элементов',
+        'Связи между элементами зависят от выполнения определенного условия',
+        'Связи между элементами не зависят от упорядоченности значений элементов'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 272,
+      text: 'Количество ребёр в остовном дереве (n - количество вершин графа) равно:',
+      type: 'single',
+      options: ['n-2', 'n-1', 'n+1', 'n'],
+      correctIndex: 1
+    },
+    {
+      id: 273,
+      text: 'Что определяет термин «чёрная высота» узла в структуре красно-чёрного дерева?',
+      type: 'single',
+      options: [
+        'Количество узлов на пути от корня до ближайшего чёрного узла',
+        'Длина пути от корня до ближайшего черного узла',
+        'Количество чёрных узлов на пути от корня до листового узла',
+        'Количество чёрных узлов в красно-чёрном дереве'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 274,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма Дейкстры в графе, построенному на матрице смежности, если V - количество вершин в графе, а E - количество ребёр?',
+      type: 'single',
+      options: ['f(n)=O(E)', 'f(n)=O(V²)', 'f(n)=O(log(E))', 'f(n)=O(V)'],
+      correctIndex: 1
+    },
+    {
+      id: 275,
+      text: 'Выберите неверный способ представления графа',
+      type: 'single',
+      options: [
+        'Матрицей смежности;',
+        'Матрицей инцидентности;',
+        'Списком смежности;',
+        'Матрицей замыкания;',
+        'Массивом дуг;'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 276,
+      text: 'Задача нахождения кратчайшего расстояния между двумя вершинами графа в случае отсутствия дуг отрицательного веса решается',
+      type: 'single',
+      options: [
+        'используя алгоритм Дейкстры',
+        'используя алгоритм Флойда',
+        'используя алгоритм Дейкстры или алгоритм Флойда',
+        'последовательно, сначала алгоритмом Дейкстры, затем алгоритмом Флойда',
+        'используя алгоритм Флойда, он же алгоритм Дейкстры'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 277,
+      text: 'Лист дерева — это узел, который',
+      type: 'single',
+      options: [
+        'имеет более двух потомков',
+        'имеет степень 0',
+        'является внутренним узлом дерева',
+        'имеет только правого потомка'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 278,
+      text: 'Требуется написать задачу о перемещении в лабиринте (поле из клеток с препятствиями) из заданной клетки в другую заданную клетку путем последовательного перемещения по клеткам. Какой метод позволяет сократить число переборов:',
+      type: 'single',
+      options: [
+        'Разделяй и властвуй',
+        '«Жадный» алгоритм',
+        'Метод перебора возвратом',
+        'Метод рекурсии'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 279,
+      text: 'Какая идея положена в основу построения алгоритма методом «жадного алгоритма»',
+      type: 'single',
+      options: [
+        'На каждом этапе осуществляется разбиение задачи на подзадачи, которые могут быть оптимальными в данный момент',
+        'На каждом этапе осуществляется выбор решения, которое кажется оптимальным в данный момент',
+        'На каждом этапе осуществляется выбор решения, которое является не оптимальным в данный момент',
+        'На каждом этапе осуществляется разбиение задачи на подзадачи, которые могут быть не оптимальным в данный момент'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 280,
+      text: 'Алгоритм вставки ключа в рандомизированное дерево',
+      type: 'single',
+      options: [
+        'определяет вставить ключ в лист дерева, или в корень',
+        'ключ сразу вставляется в корень, а затем дерево перестраивается',
+        'если ключа нет в дереве, то он вставляется по правилу бинарного дерева поиска и дерево не перестраивается',
+        'если ключ уже есть в дереве, дерево не перестраивается'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 281,
+      text: 'Алгоритм Прима поиска (построения) остовного дерева минимальной стоимости связанного взвешенного не ориентированного графа',
+      type: 'single',
+      options: [
+        'Строит остовное дерево, добавляя в него по одному ребру за раз, отыскивая на каждом шаге ребро с минимальной стоимостью и присоединяет его к единственному дереву, растущему на каждом шаге',
+        'Строит остовное дерево, применяя для поиска минимальных по стоимости ребер алгоритм Флойда и собирает из них остовное дерево',
+        'Строит остовное дерево, применяя для поиска минимальных по стоимости ребер алгоритм Дейкстры и собирает из них остовное дерево',
+        'Строит остовное дерево, путем создания набора связанных подграфов и объединения их в остовное дерево'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 282,
+      text: 'Свойство однородной структуры данных',
+      type: 'single',
+      options: [
+        'элементы могут быть разного типа',
+        'все элементы одного типа',
+        'все элементы разного типа'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 283,
+      text: 'Укажите вид каждого графа представленного матрицами смежности',
+      type: 'single',
+      options: [
+        'Ориентированный',
+        'Неориентированный',
+        'Взвешенный',
+        'Не взвешенный'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 284,
+      text: 'Алгоритм двойного RL поворота',
+      type: 'single',
+      options: [
+        'правый поворот вокруг левого сына узла с фактором балансировки -1, затем левый вокруг корневого узла',
+        'правый поворот вокруг правого сына узла с фактором балансировки +1, затем левый вокруг корневого узла',
+        'правый поворот вокруг узла, затем левый вокруг узла с фактором балансировки -1',
+        'правый поворот вокруг правого сына узла с фактором балансировки -1, затем левый вокруг корневого узла'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 285,
+      text: 'Дисциплина обслуживания (порядок выполнения операций) стека:',
+      type: 'single',
+      options: ['LIFO', 'OFIL', 'FIFO', 'LOFI'],
+      correctIndex: 0
+    },
+    {
+      id: 286,
+      text: 'В основе алгоритма Бойера-Мура используется',
+      type: 'single',
+      options: [
+        'Таблица префиксов',
+        'Хэш-таблица',
+        'Таблица смещений («стоп-символов»)',
+        'Условие Айверсона'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 287,
+      text: 'В узлах бинарного дерева поиска разместили список значений. Какой алгоритм обхода бинарного дерева поиска позволяет вывести эту последовательность в упорядоченном по возрастанию порядке',
+      type: 'single',
+      options: ['Прямой', 'Последовательный', 'Обратный', 'Симметричный'],
+      correctIndex: 3
+    },
+    {
+      id: 288,
+      text: 'Иерархическая структура данных (дерево)',
+      type: 'single',
+      options: [
+        'это статическая нелинейная структура',
+        'это динамическая нелинейная структура',
+        'это скалярная нелинейная структура',
+        'это динамическая линейная структура'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 289,
+      text: 'Вычислить арифметическое выражение в постфиксной форме записи: +*1 3-*-5 7*+9 2 4+6 8',
+      type: 'single',
+      options: ['-99', '99', '0', '1'],
+      correctIndex: 0
+    },
+    {
+      id: 290,
+      text: 'Какое из перечисленных АВЛ-деревьев требует проведения перестройки:',
+      type: 'single',
+      options: ['4', '1', '3', '2'],
+      correctIndex: 2
+    },
+    {
+      id: 291,
+      text: 'Алгоритм Прима - это:',
+      type: 'single',
+      options: [
+        'Алгоритм, указывающий несколько путей обработки одних и тех же входных данных, - без какого-либо уточнения, какой именно вариант будет выбран',
+        'Алгоритм для нахождения кратчайших путей от одной из вершин графа до всех остальных',
+        'Алгоритм поиска минимального остовного дерева во взвешенном неориентированном связном графе',
+        'Алгоритм для нахождения кратчайших путей всеми вершинами взвешенного ориентированного графа'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 292,
+      text: 'Как называется алгоритм для нахождения кратчайших путей между всеми вершинами взвешенного ориентированного графа?',
+      type: 'single',
+      options: [
+        'Алгоритм Крускала',
+        'Алгоритм Прима',
+        'Алгоритм Дейкстры',
+        'Алгоритм Флойда-Уоршала'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 293,
+      text: 'Какой алгоритм реализует стратегию «жадных алгоритмов» (greedy algorithm)?',
+      type: 'single',
+      options: [
+        'Алгоритм Дейкстры',
+        'Алгоритм Бойера-Мура',
+        'Алгоритм Флойда-Уоршера',
+        'Алгоритм быстрой сортировки Quick-sort'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 294,
+      text: 'Временная (вычислительная) сложность алгоритма определяется количеством входных данных п. Этот параметр пропорционален величине обрабатываемого набора данных и может обозначать:',
+      type: 'single',
+      options: [
+        'Количество основных операций',
+        'Количество функций в программе',
+        'Размер массива или файла',
+        'Размер занимаемой памяти при сортировке или поиске'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 295,
+      text: 'Какое понятие не относится к характеристикам алгоритмов хеширования:',
+      type: 'single',
+      options: ['Мощность', 'Разрядность', 'Вычислительная сложность', 'Криптостойкость'],
+      correctIndex: 0
+    },
+    {
+      id: 296,
+      text: 'Алгоритм обхода графа - это:',
+      type: 'single',
+      options: [
+        'Алгоритм, указывающий несколько путей обработки одних и тех же входных данных, без какого-либо уточнения, какой именно вариант будет выбран',
+        'Алгоритм, устанавливающий переход от одной его вершины к другой в поисках свойств связей этих вершин',
+        'Алгоритм, устанавливающий движение от начальной вершины в определенном направлении (по определенному пути) до тех пор, пока не будет достигнут конец пути или заданная вершина',
+        'Алгоритм, устанавливающий переход от одной его вершин к другой с целью нахождения кратчайшего пути'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 297,
+      text: 'Какая вычислительная сложность описывает реализацию алгоритма Дейкстры для графов, представленных в виде списков смежности (n и m обозначают соответственно число вершин и ребер исходного графа)',
+      type: 'single',
+      options: ['O(mlog(n))', 'O(m+n)', 'O(mn)', 'O(n²)'],
+      correctIndex: 0
+    },
+    {
+      id: 298,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма Дейкстры в графе, построенном на списке смежных вершин, если V - количество вершин в графе, а E - количество ребер?',
+      type: 'single',
+      options: ['f(n)=O(V²)', 'f(n)=O(E)', 'f(n)=O(E*log(V))', 'f(n)=O(V)'],
+      correctIndex: 2
+    },
+    {
+      id: 299,
+      text: 'Выберите определение бинарного дерева поиска:',
+      type: 'single',
+      options: [
+        'Бинарное дерево, у которого каждый узел может содержать либо два дочерних узла, либо может содержать один дочерний узел, либо может не содержать ни одного узла',
+        'Бинарное дерево, у которого каждый узел может содержать либо два дочерних узла, либо может не содержать ни одного узла',
+        'Бинарное дерево, элементы которого являются двоичными числами',
+        'Бинарное дерево, у которого каждый узел обязательно должен содержать два дочерних узла'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 300,
+      text: 'Имеется следующее оптимальное кодовое дерево (ОКД). Выберите исходную строку, которая была закодирована в битовый код 111 00 10 10 0 110 0 10 0 по алгоритму Хаффмана с использованием приведенного ок:',
+      type: 'single',
+      options: [
+        'ABCCCDDDDD',
+        'BDDCCDADCD',
+        'ABDCDCDCD',
+        'DDDDDCCBA'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 301,
+      text: 'Структура хранения, обеспечивающая прямой доступ к каждому элементу по адресу',
+      type: 'single',
+      options: ['граф', 'сеть', 'вектор', 'список'],
+      correctIndex: 2
+    },
+    {
+      id: 302,
+      text: 'Какой зависимостью описывается функция вычислительной сложности алгоритма Дейкстры в графе, построенном на списке смежных вершин, если V - количество вершин в графе, а E - количество ребер?',
+      type: 'single',
+      options: ['f(n)=O(V²)', 'f(n)=O(E)', 'f(n)=O(E*log(V))', 'f(n)=O(V)'],
+      correctIndex: 2
+    },
+    {
+      id: 303,
+      text: 'Какая структура данных позволяет, используя минимальный объем памяти для хранения данных с ключами, значения которых больше количества значений в структуре, обеспечить прямой доступ к любому элементу данных по ключу за константное время?',
+      type: 'single',
+      options: [
+        'Идеально-сбалансированное дерево поиска',
+        'Хеш-таблица',
+        'Сбалансированное дерево поиска',
+        'Линейный однонаправленный список'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 304,
+      text: 'Какими значениями должны быть заполнены узлы бинарного дерева поиска, чтобы при поиске ключа возник наихудший случай?',
+      type: 'single',
+      options: ['строго упорядоченными', 'случайными'],
+      correctIndex: 0
+    },
+    {
+      id: 305,
+      text: 'В дереве Фибоначчи при заданной высоте количество узлов',
+      type: 'single',
+      options: ['минимально', 'максимальное', 'среднее равно половине высоты дерева'],
+      correctIndex: 0
+    },
+    {
+      id: 306,
+      text: 'Имеется узел АВЛ-дерева для которого hl<hr, где hl, hr высота левого и правого поддерева соответственно. В левое поддерево его правого сына вставляется новый ключ, после этого:',
+      type: 'single',
+      options: [
+        'не требуется перестройка дерева',
+        'требуется перестройка с двойным поворотом LR или одним правым поворотом',
+        'требуется перестройка с одним правым поворотом',
+        'требуется перестройка с одним левым поворотом или двойным поворотом RL'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 307,
+      text: 'Какую сложность обеспечит применение хеш-таблицы в алгоритме поиска записи с ключом в файле, если элемент хеш-таблицы будет содержать адрес места размещения записи с этим ключом в файле?',
+      type: 'single',
+      options: ['O(1)', 'O(logn)', 'O(nlogn)', 'O(n) где n количество ключей в файле'],
+      correctIndex: 0
+    },
+    {
+      id: 308,
+      text: 'К-арное дерево (упорядоченно слева направо по порядку размещения узлов) с N>0 узлами и метками от 1 до N реализовано списком сыновей. Дерево реализовано на структуре struct Node[int Label; Node *next]; - структура узла списка; struct Tree{ Node *list[N+1]; int N;}- структура дерева. Алгоритм нахождения самого левого сына заданного узла M',
+      type: 'single',
+      options: [
+        'получить ссылку (значение узла List[M]) на список сыновей в массиве указателей на список, вернуть метку первого узла в списке',
+        'получить значение метки узла List[M]',
+        'получить ссылку (значение узла List[M]) на список сыновей в массиве указателей на список, вернуть метку последнего узла в списке',
+        'получить значение узла List[M]'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 309,
+      text: 'Асимптотическую сложность операции обращения к i-ому элементу в массиве размером n по нотации O',
+      type: 'single',
+      options: ['O(n²)', 'O(1)', 'O(n)', 'O(logn)'],
+      correctIndex: 1
+    },
+    {
+      id: 310,
+      text: 'Реализация линейно упорядоченного, по порядку следования, множества значений задачи, может быть выполнена в программе (множественный ответ)',
+      type: 'single',
+      options: [
+        'на однонаправленном списке',
+        'на линейном списке',
+        'на двумерном массиве',
+        'на структуре данных множество'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 311,
+      text: 'К-арное дерево (упорядоченно слева направо по порядку размещения узлов) с N>0 узлами и метками от 1 до N, реализуется на массиве родителей. Задан узел M>0 (M<=N) (метка или номер узла). Алгоритм поиска правого сына заданного узла, при условии, что он есть у узла',
+      type: 'single',
+      options: [
+        'найти элемент со значением равными М-1 и вернуть индекс следующего узла',
+        'найти элемент со значением равными 0 и вернуть индекс следующего узла',
+        'найти элемент со значением М и вернуть индекс этого узла',
+        'найти элемент со значением равными М и вернуть индекс узла со значением равным М'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 312,
+      text: 'Какой из методов поиска используется при поиске кратчайшего пути между любыми двумя вершинами во взвешенном неориентированном графе?',
+      type: 'single',
+      options: [
+        'Поиск методом в глубину',
+        'Линейный поиск',
+        'Бинарный поиск',
+        'Поиск методом в ширину'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 313,
+      text: 'Степень вершины графа',
+      type: 'single',
+      options: [
+        'количество исходящих ребёр',
+        'количество входящих ребер',
+        'количество смежных вершин'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 314,
+      text: 'При реализации алгоритма по определению того, что обрабатываемый текст содержит палиндром, были использованы две линейные структуры',
+      type: 'single',
+      options: ['очередь и дерево', 'стек и дерево', 'стек и очередь', 'очередь и граф'],
+      correctIndex: 2
+    },
+    {
+      id: 315,
+      text: 'Какие операции необходимо реализовать при разработке программы управления отдельным элементом линейного списка?',
+      type: 'single',
+      options: [
+        'Добавление нового элемента в заданную позицию, удаление элемента из заданной позиции, доступ к элементу в заданной позиции',
+        'Инициализация структуры',
+        'Сортировка по различным полям структуры',
+        'Уничтожение структуры'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 316,
+      text: 'Какими значениями должны быть заполнены узлы бинарного дерева поиска, чтобы при поиске ключа возник наилучший случай?',
+      type: 'single',
+      options: [
+        'строго упорядоченными по убыванию',
+        'строго упорядоченными по возрастанию',
+        'случайными'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 317,
+      text: 'Для реализации бинарное дерево поиска применяется структура хранения, обеспечивающая логарифмическую сложность алгоритму поиска',
+      type: 'single',
+      options: [
+        'массив родителей',
+        'с указателями на сыновей',
+        'список сыновей',
+        'список сыновей и правых братьев'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 318,
+      text: 'Какие из представленных деревьев - деревья поиска (множественный выбор)',
+      type: 'single',
+      options: ['2', '3', '1'],
+      correctIndex: 0
+    },
+    {
+      id: 319,
+      text: 'В АВЛ дерево с последовательностью ключей 2,1,3,5 был вставлен ключ 4. Потребовалась ли перестройка дерева и если да, то каким алгоритмом?',
+      type: 'single',
+      options: ['да, двойной RL', 'да, одинарный правый', 'да, двойной LR', 'нет'],
+      correctIndex: 2
+    },
+    {
+      id: 320,
+      text: 'К-арное дерево (упорядоченно слева направо по порядку размещения узлов) с N=9 узлами и метками в виде букв реализовано таблицей (список левых сыновей и правых братьев), представленной на рисунке. Определите сыновей узла с меткой A.',
+      type: 'single',
+      options: ['A B E F', 'B E F', 'A B C K', 'B C D K'],
+      correctIndex: 0
+    },
+    {
+      id: 321,
+      text: 'Какой метод построения алгоритма использован в алгоритме Дейкстры «Поиск кратчайшего пути в графе»?',
+      type: 'single',
+      options: ['«Жадный алгоритм»', 'Метод полного перебора', 'Метод рекурсии', 'Разделяй и властвуй'],
+      correctIndex: 0
+    },
+    {
+      id: 322,
+      text: 'Линейные списки находят применение в технологии:',
+      type: 'single',
+      options: [
+        'распределённые системы блокчейн',
+        'реляционных баз данных, распределённые системы блокчейн, организации доменов Active Directory, символьный адресации DNS'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 323,
+      text: 'Определите теоретическую сложность функции роста времени алгоритма: for (int i=0;i<n;i++) for (int j=0; j<n; j++) cout << "hello"',
+      type: 'single',
+      options: ['квадратичная', 'линейная', 'логарифмическая', 'константная'],
+      correctIndex: 0
+    },
+    {
+      id: 324,
+      text: 'Свойство алгоритма, обеспечивающее возможность его использовать его использования для решения множества однотипных задач (применимость к различным наборам входных данных), называется:',
+      type: 'single',
+      options: ['Дискретность', 'Результативность', 'Завершаемость', 'Массовость'],
+      correctIndex: 3
+    },
+    {
+      id: 325,
+      text: 'Какая структура данных используется для хранения элементов данных в хеш-таблице, при реализации разрешения коллизий по методу цепочек (цепное хеширование)?',
+      type: 'single',
+      options: ['Однонаправленный список', 'Очередь', 'Дек', 'Двоичное дерево'],
+      correctIndex: 0
+    },
+    {
+      id: 326,
+      text: 'Перестройка АВЛ дерева выполняется за счет двойного RL поворота, если после вставки ключа',
+      type: 'single',
+      options: [
+        'фактор балансировки узла АВЛ дерева равен +2, фактор балансировки его правого сына -1',
+        'фактор балансировки узла АВЛ дерева равен +2, фактор балансировки его правого сына +1',
+        'фактор балансировки узла АВЛ дерева равен -2, фактор балансировки его левого сына +1',
+        'фактор балансировки узла АВЛ дерева равен -2, фактор балансировки его правого сына -1'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 327,
+      text: 'Простой путь в графе',
+      type: 'single',
+      options: [
+        'последовательность вершин графа, в которой каждая вершина соединена с предыдущей ребром',
+        'последовательность вершин графа, в которой все вершины различны',
+        'последовательность вершин графа, в которой каждая вершина соединена с предыдущей ребром и все вершины различны'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 328,
+      text: 'Какой бы вид графа вы выбрали при реализации задачи поиска маршрута с минимальным временем поездки в московском метро?',
+      type: 'single',
+      options: [
+        'Ориентированный ациклический граф',
+        'Неориентированный взвешенный граф',
+        'Ориентированный взвешенный граф',
+        'Ориентированный не взвешенный граф'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 329,
+      text: 'Имеется узел АВЛ-дерева для которого hl>hr, где hl,hr высота левого и правого поддерева соответственно. В левое поддерево левого сына вставляется новый ключ, после этого:',
+      type: 'single',
+      options: [
+        'Не требуется перестройка дерева',
+        'Требуется перестройка с одним левым поворотом',
+        'Требуется перестройка с одним правым поворотом',
+        'Требуется перестройка с двойным поворотом RL'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 330,
+      text: 'Для какого ориентированного графа алгоритм поиска в глубину сформирует глубинный лес?',
+      type: 'single',
+      options: [
+        'Когда граф связный',
+        'Когда после очередного вызова алгоритм поиска в глубину в графе не осталось не посещенных вершин',
+        'Когда после очередного вызова алгоритм поиска в глубину в графе еще остались не посещенные вершины',
+        'Когда после очередного вызова алгоритм поиска в глубину в графе все вершины посещены'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 331,
+      text: 'Какой из представленных связных неориентированных графов является Эйлеровым (содержит цикл Эйлера)?',
+      type: 'single',
+      options: ['2', '1', '3'],
+      correctIndex: 1
+    },
+    {
+      id: 332,
+      text: 'Перестройка АВЛ дерева выполняется за счет только правого поворота, если:',
+      type: 'single',
+      options: [
+        'фактор балансировки узла дерева, в которое вставляется ключ -1 и ключ вставляется в его левое поддерево',
+        'фактор балансировки узла дерева, в которое вставляется ключ +1 и ключ вставляется в его левое поддерево',
+        'фактор балансировки узла дерева, в которое вставляется ключ +1 и ключ вставляется в его правое поддерево',
+        'фактор балансировки узла дерева, в которое вставляется ключ -1 и ключ вставляется в его правое поддерево'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 333,
+      text: 'В узлах бинарного дерева поиска ключи поступали в следующей последовательности: 25 12, 10, 8, 7, 5. Какой алгоритм обхода бинарного дерева поиска позволит вывести эту последовательность в упорядоченном по возрастанию порядке?',
+      type: 'single',
+      options: ['Симметричный', 'Прямой', 'обход в ширину', 'Обратный'],
+      correctIndex: 3
+    },
+    {
+      id: 334,
+      text: 'К-арное дерево (упорядоченно слева направо по порядку размещения узлов) с М>0 узлами и метками в виде букв реализовано таблицей (список левых сыновей и правых братьев), представленной на рисунке. Вывести простой путь при прямом обходе дерева методом в глубину с вершины с меткой А',
+      type: 'single',
+      options: [
+        'Е В F А J С D О К',
+        'Е F В А J С D О К',
+        'А В С D К Е F J О',
+        'А В Е F С J D К О'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 335,
+      text: 'В АВЛ дерево, содержащее ключи 8,10,14,11, был вставлен ключ 12. Потребовалась ли перестройка дерева и если да, то каким способом?',
+      type: 'single',
+      options: ['нет', 'да, двойной RL', 'да, двойной LR', 'да, одинарный правый'],
+      correctIndex: 1
+    },
+    {
+      id: 336,
+      text: 'Структура хранения данных, каждый элемент (ячейка) в которой явно хранит несколько связей с другими элементами структуры',
+      type: 'single',
+      options: ['список', 'сеть', 'массив', 'вектор'],
+      correctIndex: 1
+    },
+    {
+      id: 337,
+      text: 'Что определяет поле «фактор балансировки» в структуре узла ABL дерева?',
+      type: 'single',
+      options: [
+        'глубину дерева с корнем в этом узле',
+        'сумму высот левого и правого поддеревьев узла',
+        'разность высот левого и правого поддеревьев узла',
+        'Модуль разности высот левого и правого поддеревьев узла'
+      ],
+      correctIndex: 2
+    },
+    {
+      id: 338,
+      text: 'Что будет результатом применения алгоритма RLE - «Групповое кодирование» к сжатию текста АААААААААААААААААААААВВВВАААВВ ВВВВВС?',
+      type: 'single',
+      options: [
+        '(19)А(5)В(3)А(7)В(1)С',
+        '19А5В3А7В1С',
+        'А19В5А3В7С1',
+        '19А-5В3А-7В1С'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 339,
+      text: 'К-арное дерево (упорядоченно слева направо по порядку размещения узлов) с N>0 узлами и метками от 1 до N реализовано списком сыновей. Список сыновей должен быть реализован',
+      type: 'single',
+      options: [
+        'однонаправленный динамический список',
+        'одномерный статический массив',
+        'двумерный динамический массив',
+        'одномерный динамический массив'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 340,
+      text: 'Что предусматривает метод динамического программирования?',
+      type: 'single',
+      options: [
+        'Переформулирование сложной задачи в виде рекурсивной последовательности более простых подзадач',
+        'Получение решения исходной задачи путем комбинирования рекурсивных решений подзадач',
+        'Оптимальное решение подзадач меньшего размера может быть использовано для решения исходной задачи',
+        'Запоминание результатов решения тех подзадач, которые могут повторно использоваться'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 341,
+      text: 'Иерархическая структура данных - это:',
+      type: 'single',
+      options: [
+        'множество элементов (узлов), связи между которыми определяются на основе уровней',
+        'множество элементов (узлов), связи между которыми определяется на основе зависимости многие-ко-многим',
+        'множество элементов (узлов), в которой реализуются связи между элементами одного уровня',
+        'множество элементов (узлов), связи между которыми определяются на основе линейной зависимости'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 342,
+      text: 'Когда один алгоритм считается эффективнее другого?',
+      type: 'single',
+      options: [
+        'если время его работы в наихудшем случае имеет более низкий порядок роста',
+        'если время его работы в наилучшем случае имеет более низкий порядок роста',
+        'если время его работы в наихудшем случае имеет более высокий порядок роста',
+        'если время его работы в наилучшем случае имеет более высокий порядок роста'
+      ],
+      correctIndex: 0
+    },
+    {
+      id: 343,
+      text: 'Чтобы алгоритм Дейкстры сформировал помимо длины кратчайшего пути от вершины a к вершине b и сам путь в графе, предусматривают запись вершин в линейную структуру. В каком последовательности расположатся вершины пути в структуре?',
+      type: 'single',
+      options: [
+        'Последовательно от вершины a до b',
+        'Последовательно от вершины b до a',
+        'Упорядоченно по возрастанию',
+        'В случайном порядке'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 344,
+      text: 'Бинарное дерево поиска построено из ключей, которые поступали в следующей последовательности: 25, 12, 13, 10, 11, 7, 44, 50, 42, 30, 40. Алгоритм обхода бинарного дерева вывел следующую последовательность ключей: 25, 12, 44, 10, 13, 42, 50, 7, 11, 30, 40. Какой алгоритм обхода бинарного дерева поиска при этом выводе был использован?',
+      type: 'single',
+      options: [
+        'Прямой обход в глубину',
+        'Обход в ширину',
+        'Обратный обход в глубину',
+        'Обход в глубину симметричный'
+      ],
+      correctIndex: 1
+    },
+    {
+      id: 345,
+      text: 'Внутренний узел дерева — это узел который',
+      type: 'single',
+      options: ['Имеет двух родителей', 'Имеет степень 0', 'Имеет сыновей'],
+      correctIndex: 2
+    },
+    {
+      id: 346,
+      text: 'Количество путей в дереве определяется',
+      type: 'single',
+      options: [
+        'Количеством предков дерева',
+        'Количеством левых братьев',
+        'Количеством внутренних узлов',
+        'Степенью узла дерева'
+      ],
+      correctIndex: 3
+    },
+    {
+      id: 347,
+      text: 'Какое количество узлов в полном бинарном дереве высотой 4?',
+      type: 'input',
+      correctAnswer: '31'
+    },
+    {
+      id: 348,
+      text: 'Какую операцию можно использовать в качестве хеш-функции для целочисленных ключей?',
+      type: 'single',
+      options: [
+        'Операцию деления ключа на размерность массива',
+        'Операцию взятия остатка от деления размерности массива на ключ',
+        'Операцию умножения ключа на размерность массива',
+        'Операцию взятия остатка от деления ключа на размерность массива'
+      ],
+      correctIndex: 3
+    }
+  ];
+
+
+  let currentIndex = 0;
+  const answersState = new Map();
+
+  const questionTitleEl = document.getElementById('questionTitle');
+  const questionCounterEl = document.getElementById('questionCounter');
+  const questionTextEl = document.getElementById('questionText');
+  const optionsListEl = document.getElementById('optionsList');
+  const inputWrapperEl = document.getElementById('inputWrapper');
+  const answerInputEl = document.getElementById('answerInput');
+  const checkInputBtnEl = document.getElementById('checkInputBtn');
+  const feedbackEl = document.getElementById('feedback');
+
+  const prevBtnEl = document.getElementById('prevBtn');
+  const nextBtnEl = document.getElementById('nextBtn');
+  const showAnswerBtnEl = document.getElementById('showAnswerBtn');
+  const clearCurrentBtnEl = document.getElementById('clearCurrentBtn');
+  const resetBtnEl = document.getElementById('resetBtn');
+
+  const totalCountEl = document.getElementById('totalCount');
+  const correctCountEl = document.getElementById('correctCount');
+  const progressTextEl = document.getElementById('progressText');
+  const currentIndexTextEl = document.getElementById('currentIndexText');
+  const progressBarEl = document.getElementById('progressBar');
+  const answeredDotEl = document.getElementById('answeredDot');
+  const answeredTextEl = document.getElementById('answeredText');
+
+  const questionsMenuEl = document.getElementById('questionsMenu');
+
+  totalCountEl.textContent = questions.length.toString();
+
+  function renderQuestion(index) {
+    const q = questions[index];
+    if (!q) return;
+
+    questionTitleEl.textContent = `Вопрос ${q.id}`;
+    questionCounterEl.textContent = `${index + 1} / ${questions.length}`;
+    questionTextEl.textContent = q.text;
+
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'feedback';
+
+    optionsListEl.innerHTML = '';
+    inputWrapperEl.style.display = 'none';
+
+    if (q.type === 'single') {
+      renderSingleChoice(q);
+    } else if (q.type === 'input') {
+      renderInputQuestion(q);
+    }
+
+    prevBtnEl.disabled = index === 0;
+    nextBtnEl.disabled = index === questions.length - 1;
+
+    updateGlobalProgress();
+    updateQuestionStatus(q.id);
+    updateMenuStatus();
+  }
+
+  function renderSingleChoice(q) {
+    q.options.forEach((opt, idx) => {
+      const li = document.createElement('li');
+      li.className = 'option';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'option-label';
+      labelSpan.textContent = String.fromCharCode(65 + idx);
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = opt;
+
+      btn.appendChild(labelSpan);
+      btn.appendChild(textSpan);
+
+      btn.addEventListener('click', () => {
+        handleSingleChoiceAnswer(q, idx);
+      });
+
+      li.appendChild(btn);
+      optionsListEl.appendChild(li);
+    });
+
+    const saved = answersState.get(q.id);
+    if (saved && typeof saved.chosenIndex === 'number') {
+      highlightSingleChoice(q, saved.chosenIndex, saved.status === 'correct', saved.status === 'shown');
+      if (saved.status === 'correct') {
+        feedbackEl.textContent = 'Верно';
+        feedbackEl.className = 'feedback correct';
+      } else if (saved.status === 'incorrect') {
+        feedbackEl.textContent = 'Неверно';
+        feedbackEl.className = 'feedback incorrect';
+      } else if (saved.status === 'shown') {
+        feedbackEl.textContent = 'Правильный ответ показан';
+        feedbackEl.className = 'feedback';
+      }
+    }
+  }
+
+  function handleSingleChoiceAnswer(q, chosenIndex) {
+    const isCorrect = chosenIndex === q.correctIndex;
+    answersState.set(q.id, {
+      type: 'single',
+      chosenIndex,
+      status: isCorrect ? 'correct' : 'incorrect'
+    });
+
+    highlightSingleChoice(q, chosenIndex, isCorrect, false);
+    feedbackEl.textContent = isCorrect ? 'Верно' : 'Неверно';
+    feedbackEl.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+
+    updateGlobalProgress();
+    updateQuestionStatus(q.id);
+    updateMenuStatus();
+  }
+
+  function highlightSingleChoice(q, chosenIndex, isCorrect, forceShowCorrectOnly) {
+    const items = optionsListEl.querySelectorAll('.option');
+    items.forEach((li) => {
+      li.classList.remove('correct', 'incorrect');
+      const btn = li.querySelector('button');
+      btn.disabled = false;
+    });
+
+    const correctLi = items[q.correctIndex];
+    if (correctLi) {
+      correctLi.classList.add('correct');
+    }
+
+    if (!forceShowCorrectOnly && typeof chosenIndex === 'number' && chosenIndex !== q.correctIndex) {
+      const chosenLi = items[chosenIndex];
+      if (chosenLi) {
+        chosenLi.classList.add('incorrect');
+      }
+    }
+  }
+
+  function renderInputQuestion(q) {
+    inputWrapperEl.style.display = '';
+    answerInputEl.value = '';
+
+    const saved = answersState.get(q.id);
+    if (saved && typeof saved.value === 'string') {
+      answerInputEl.value = saved.value;
+      if (saved.status === 'correct') {
+        feedbackEl.textContent = 'Верно';
+        feedbackEl.className = 'feedback correct';
+      } else if (saved.status === 'incorrect') {
+        feedbackEl.textContent = 'Неверно';
+        feedbackEl.className = 'feedback incorrect';
+      } else if (saved.status === 'shown') {
+        feedbackEl.textContent = `Правильный ответ: ${q.correctAnswer}`;
+        feedbackEl.className = 'feedback';
+      }
+    }
+
+    checkInputBtnEl.onclick = () => {
+      const value = answerInputEl.value.trim();
+      if (!value) return;
+
+      const normUser = value.replace(',', '.').toLowerCase();
+      const normCorrect = String(q.correctAnswer).replace(',', '.').toLowerCase();
+
+      const isCorrect = normUser === normCorrect;
+      answersState.set(q.id, {
+        type: 'input',
+        value,
+        status: isCorrect ? 'correct' : 'incorrect'
+      });
+
+      feedbackEl.textContent = isCorrect ? 'Верно' : 'Неверно';
+      feedbackEl.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+
+      updateGlobalProgress();
+      updateQuestionStatus(q.id);
+      updateMenuStatus();
+    };
+  }
+
+  function updateGlobalProgress() {
+    let correct = 0;
+    let answered = 0;
+
+    for (const q of questions) {
+      const s = answersState.get(q.id);
+      if (s && s.status) {
+        answered++;
+        if (s.status === 'correct') correct++;
+      }
+    }
+
+    correctCountEl.textContent = correct.toString();
+
+    progressTextEl.textContent = `${answered} из ${questions.length} отвечено, верных: ${correct}`;
+    const percent = questions.length > 0 ? (answered / questions.length) * 100 : 0;
+    progressBarEl.style.width = percent + '%';
+
+    currentIndexTextEl.textContent = `${currentIndex + 1} / ${questions.length}`;
+  }
+
+  function updateQuestionStatus(questionId) {
+    const s = answersState.get(questionId);
+    answeredDotEl.classList.remove('answered', 'partial');
+    if (!s) {
+      answeredTextEl.textContent = 'не отвечен';
+      return;
+    }
+    if (s.status === 'correct') {
+      answeredDotEl.classList.add('answered');
+      answeredTextEl.textContent = 'отвечен верно';
+    } else if (s.status === 'incorrect') {
+      answeredDotEl.classList.add('partial');
+      answeredTextEl.textContent = 'есть попытка, но ответ неверен';
+    } else if (s.status === 'shown') {
+      answeredDotEl.classList.add('answered');
+      answeredTextEl.textContent = 'правильный ответ показан';
+    }
+  }
+
+  // ===== Меню вопросов =====
+  function renderQuestionsMenu() {
+    questionsMenuEl.innerHTML = '';
+    questions.forEach((q, index) => {
+      const li = document.createElement('li');
+      li.className = 'questions-menu-item';
+      li.dataset.index = index;
+
+      const left = document.createElement('div');
+      left.style.display = 'flex';
+      left.style.alignItems = 'center';
+      left.style.gap = '6px';
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'questions-menu-number';
+      numSpan.textContent = q.id;
+
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'questions-menu-label';
+      labelSpan.textContent = '';
+
+      left.appendChild(numSpan);
+      left.appendChild(labelSpan);
+
+      const dot = document.createElement('span');
+      dot.className = 'questions-menu-status-dot';
+
+      li.appendChild(left);
+      li.appendChild(dot);
+
+      li.addEventListener('click', () => {
+        currentIndex = index;
+        renderQuestion(currentIndex);
+      });
+
+      questionsMenuEl.appendChild(li);
+    });
+
+    updateMenuStatus();
+  }
+
+  function updateMenuStatus() {
+    const items = questionsMenuEl.querySelectorAll('.questions-menu-item');
+    items.forEach((li) => {
+      li.classList.remove('active');
+      const index = Number(li.dataset.index);
+      if (index === currentIndex) {
+        li.classList.add('active');
+      }
+
+      const dot = li.querySelector('.questions-menu-status-dot');
+      const label = li.querySelector('.questions-menu-label');
+      dot.className = 'questions-menu-status-dot';
+      label.textContent = '';
+
+      const q = questions[index];
+      const s = answersState.get(q.id);
+      if (!s) {
+        // по умолчанию серый
+        return;
+      }
+      if (s.status === 'correct') {
+        dot.classList.add('correct');
+        label.textContent = 'верно';
+      } else if (s.status === 'incorrect') {
+        dot.classList.add('incorrect');
+        label.textContent = 'неверно';
+      } else if (s.status === 'shown') {
+        dot.classList.add('shown');
+        label.textContent = 'показан';
+      }
+    });
+  }
+
+  // ===== Навигация и действия =====
+  prevBtnEl.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion(currentIndex);
+    }
+  });
+
+  nextBtnEl.addEventListener('click', () => {
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      renderQuestion(currentIndex);
+    }
+  });
+
+  showAnswerBtnEl.addEventListener('click', () => {
+    const q = questions[currentIndex];
+    if (!q) return;
+
+    let text;
+    if (q.type === 'single') {
+      const correctText = q.options[q.correctIndex];
+      text = `Правильный ответ: ${correctText}`;
+      answersState.set(q.id, {
+        ...(answersState.get(q.id) || { type: 'single' }),
+        chosenIndex: q.correctIndex,
+        status: 'shown'
+      });
+      highlightSingleChoice(q, q.correctIndex, true, true);
+    } else {
+      text = `Правильный ответ: ${q.correctAnswer}`;
+      answersState.set(q.id, {
+        ...(answersState.get(q.id) || { type: 'input' }),
+        value: '',
+        status: 'shown'
+      });
+    }
+    feedbackEl.textContent = text;
+    feedbackEl.className = 'feedback';
+
+    updateGlobalProgress();
+    updateQuestionStatus(q.id);
+    updateMenuStatus();
+  });
+
+  clearCurrentBtnEl.addEventListener('click', () => {
+    const q = questions[currentIndex];
+    if (!q) return;
+
+    answersState.delete(q.id);
+    renderQuestion(currentIndex);
+  });
+
+  resetBtnEl.addEventListener('click', () => {
+    if (!confirm('Сбросить все ответы?')) return;
+    answersState.clear();
+    correctCountEl.textContent = '0';
+    renderQuestion(currentIndex);
+  });
+
+  // Инициализация
+  renderQuestionsMenu();
+  renderQuestion(currentIndex);
+</script>
+</body>
+</html>
